@@ -1,0 +1,27 @@
+{
+  "name": "@thefakeadam/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
+    "auth:schema": "bunx @better-auth/cli generate --config src/auth.ts --output ../../packages/db/src/schema/auth.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/swagger": "^9.9.5",
+    "@thefakeadam/auth": "workspace:*",
+    "@thefakeadam/db": "workspace:*",
+    "@thefakeadam/validation": "workspace:*",
+    "better-auth": "^1.7.28",
+    "es-toolkit": "^1.53.2",
+    "fastify": "^5.12.8",
+    "fastify-better-auth": "^1.2.0",
+    "fastify-type-provider-zod": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@better-auth/cli": "^1.4.21",
+    "@fastify/swagger-ui": "^6.1.5"
+  }
+}

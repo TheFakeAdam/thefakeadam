@@ -1,0 +1,43 @@
+{
+  "name": "thefakeadam",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "dev:api": "bun run --filter @thefakeadam/api dev",
+    "dev:web": "bun run --filter @thefakeadam/web dev",
+    "build:web": "bun run --filter @thefakeadam/web build",
+    "db:generate": "bun run --filter @thefakeadam/db db:generate",
+    "db:migrate": "bun run --filter @thefakeadam/db db:migrate",
+    "db:push": "bun run --filter @thefakeadam/db db:push",
+    "db:studio": "bun run --filter @thefakeadam/db db:studio",
+    "auth:schema": "bun run --filter @thefakeadam/api auth:schema",
+    "api:types": "bun run --filter @thefakeadam/api-client generate",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "oxfmt": "0.80.0",
+    "oxlint": "^1.95.0",
+    "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "oxlint --fix",
+      "oxfmt"
+    ],
+    "*.{json,yml,yaml}": [
+      "oxfmt"
+    ]
+  }
+}

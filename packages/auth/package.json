@@ -1,0 +1,11 @@
+{
+  "name": "@thefakeadam/auth",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.28"
+  }
+}

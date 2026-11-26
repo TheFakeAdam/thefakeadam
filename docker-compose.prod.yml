@@ -1,0 +1,13 @@
+# Production compose used by Dokploy (project "adamPortofolio").
+# Only the web app for now; api + postgres get added when the portfolio needs data.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    expose:
+      - "3000"
