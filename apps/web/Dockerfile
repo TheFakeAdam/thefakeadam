@@ -6,9 +6,10 @@ COPY . .
 RUN bun install --frozen-lockfile --ignore-scripts
 RUN bun run --cwd apps/web build
 
-FROM node:24-slim
+# Nitro picks the Bun preset when built under Bun, so run the output with Bun.
+FROM oven/bun:1-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0
 COPY --from=build /app/apps/web/.output ./.output
 EXPOSE 3000
-CMD ["node", ".output/server/index.mjs"]
+CMD ["bun", ".output/server/index.mjs"]
