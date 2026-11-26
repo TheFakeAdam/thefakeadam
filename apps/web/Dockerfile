@@ -2,7 +2,8 @@
 FROM oven/bun:1 AS build
 WORKDIR /app
 COPY . .
-RUN bun install
+# --ignore-scripts: the web image needs no native modules (avoids building better-sqlite3 from @better-auth/cli)
+RUN bun install --frozen-lockfile --ignore-scripts
 RUN bun run --cwd apps/web build
 
 FROM node:24-slim
