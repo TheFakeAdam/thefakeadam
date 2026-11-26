@@ -10,4 +10,4 @@ bun run dev:web          # http://localhost:3001  → /fr
 bun run dev:api          # http://localhost:3000  (needs apps/api/.env, see .env.example)
 ```
 
-Production: `docker-compose.prod.yml` builds `apps/web/Dockerfile` (TanStack Start + Nitro, Node server on :3000).
+Production: `docker-compose.prod.yml` builds `apps/web/Dockerfile` (TanStack Start + Nitro, run with Bun on :3000).

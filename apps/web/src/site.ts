@@ -1,0 +1,15 @@
+import { defaultLocale, locales } from "@thefakeadam/i18n";
+
+export const site = {
+  url: "https://thefakeadam.fr",
+  email: "alkabdel07@gmail.com",
+  github: "https://github.com/TheFakeAdam",
+  cv: "/cv-abdelrahman-al-khatib.pdf",
+  portrait: "/art/portrait.webp",
+};
+
+/** hreflang links for one page (`path` after the locale, e.g. "/legal/privacy"). */
+export const alternates = (path = "") => [
+  ...locales.map((l) => ({ rel: "alternate", hrefLang: l, href: `${site.url}/${l}${path}` })),
+  { rel: "alternate", hrefLang: "x-default", href: `${site.url}/${defaultLocale}${path}` },
+];

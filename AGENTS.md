@@ -21,7 +21,7 @@ Taste + Web Interface Guidelines, every layout animated (respect `prefers-reduce
 current APIs, ponytail implementation, Playwright evidence, council verdict, caveman summary.
 Taste defaults (unless a project-specific design overrides): `docs/ui-taste.md`.
 
-Current state: the page intentionally shows only "Hello world : )". Wait for Adam's next step before designing.
+Current state: the portfolio is implemented in `apps/web` (fr default, en, ar with RTL), built from the design canvas recorded in `DESIGN.md`. Adam's own photos are appearance references only; never ship them or anything derived from them.
 
 ## Deploy
 
