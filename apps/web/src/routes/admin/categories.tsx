@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { omit } from "es-toolkit";
 import { categoryInput, type Category } from "@thefakeadam/validation";
+import { useTranslation } from "react-i18next";
 import { CrudPage } from "../../components/admin/CrudPage";
 import { api } from "../../lib/api";
 
@@ -8,22 +9,23 @@ export const Route = createFileRoute("/admin/categories")({
   loader: async () => (await api().GET("/api/admin/categories")).data ?? [],
   component: function Categories() {
     const rows = Route.useLoaderData();
+    const { t } = useTranslation("admin", { keyPrefix: "categories" });
     return (
       <CrudPage<Category>
-        title="Catégories"
-        noun="catégorie"
-        intro="Chaque catégorie est une ligne de la section 01 · Projets ; un clic ouvre ses projets."
+        title={t("title")}
+        noun={t("noun")}
+        intro={t("intro")}
         rows={rows}
         schema={categoryInput}
         columns={[
-          { label: "Ordre", cell: (r) => r.sortOrder },
-          { label: "Nom", cell: (r) => r.name.fr },
-          { label: "Adresse", cell: (r) => <code>/fr/projects/{r.slug}</code> },
+          { label: t("order"), cell: (r) => r.sortOrder },
+          { label: t("name"), cell: (r) => r.name.fr },
+          { label: t("address"), cell: (r) => <code>/fr/projects/{r.slug}</code> },
         ]}
         fields={[
-          { name: "name", label: "Nom", kind: "i18n" },
-          { name: "slug", label: "Slug (adresse)", kind: "text", hint: "ex. developpement-web" },
-          { name: "sortOrder", label: "Ordre d’affichage", kind: "number" },
+          { name: "name", label: t("name"), kind: "i18n" },
+          { name: "slug", label: t("slug"), kind: "text", hint: t("slugHint") },
+          { name: "sortOrder", label: t("sortOrder"), kind: "number" },
         ]}
         empty={() => ({ name: { fr: "", en: "", ar: "" }, slug: "", sortOrder: rows.length })}
         toValues={(r) => omit(r, ["id"])}

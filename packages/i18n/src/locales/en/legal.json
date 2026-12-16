@@ -1,0 +1,147 @@
+{
+  "label": "Legal information",
+  "back": "Back to portfolio",
+  "updated": "Updated: December 2026",
+  "prevails": "This translation is provided for convenience. The French version prevails.",
+  "titles": {
+    "mentions": "Legal notice",
+    "privacy": "Privacy",
+    "cookies": "Cookies"
+  },
+  "pages": {
+    "mentions": [
+      {
+        "p": "Site publisher: Abdelrahman Al-Khatib, student in the BUT Multimedia and Internet programme, Meaux (77), France."
+      },
+      {
+        "p": "Contact: {email}."
+      },
+      {
+        "p": "Publication director: Abdelrahman Al-Khatib."
+      },
+      {
+        "h": "Hosting"
+      },
+      {
+        "p": "Hostinger International Ltd, a private limited company under Cypriot law, 61 Lordou Vironos str., 6023 Larnaca, Cyprus. Phone: +370 645 03378. Website: hostinger.com. The site runs on a Hostinger virtual private server (VPS) managed with Dokploy."
+      },
+      {
+        "h": "Intellectual property"
+      },
+      {
+        "p": "The text, creative work and visuals of this portfolio belong to their author unless stated otherwise. Any reuse requires prior permission."
+      }
+    ],
+    "privacy": [
+      {
+        "p": "This portfolio has no forms, accounts, analytics or advertising. The only data processed is what you choose to send me by email, the server’s technical logs and, if you accept them, your display preferences and audience measurement hosted on this server."
+      },
+      {
+        "h": "Data controller"
+      },
+      {
+        "p": "Abdelrahman Al-Khatib, Meaux (77), France. Contact: {email}."
+      },
+      {
+        "h": "Data processed and purposes"
+      },
+      {
+        "list": [
+          "Your email: address, name and message, used only to reply to you. Legal basis: steps taken at your request before a contract (GDPR art. 6.1.b).",
+          "Server logs: IP address, date, requested page, browser. Used to run and secure the site. Legal basis: legitimate interest (GDPR art. 6.1.f).",
+          "Preferences, if you accept them: chosen language and whether you have seen the intro, stored in your browser (see {cookies}). Legal basis: your consent (GDPR art. 6.1.a and art. 82 of the French Data Protection Act).",
+          "Audience measurement, if you accept it: random identifier, pages viewed, time spent, language, device type, browser family and referring site, without IP address. Used to see which pages are read and improve the site. Legal basis: your consent (same articles)."
+        ]
+      },
+      {
+        "p": "Writing to me is optional: no data is required to browse the site. No automated decision-making or profiling takes place."
+      },
+      {
+        "h": "Retention"
+      },
+      {
+        "list": [
+          "Emails: 12 months after our last exchange, then deleted.",
+          "Server logs: [DURATION — check the hosting configuration].",
+          "Cookie choice and preferences: 6 months, then you are asked again.",
+          "Audience measurement: 13 months, then deleted automatically; deleted straight away if you withdraw consent."
+        ]
+      },
+      {
+        "h": "Recipients and transfers"
+      },
+      {
+        "p": "I am the only recipient of your messages and of the audience statistics, which can only be viewed in a protected admin area. The host (Hostinger) acts as a processor for technical logs. My mailbox is provided by Google (Gmail), so your emails may be stored in the United States. Google is certified under the EU–US Data Privacy Framework, recognised by the European Commission’s adequacy decision of 10 July 2023."
+      },
+      {
+        "h": "Fonts and resources"
+      },
+      {
+        "p": "Fonts and images are served from this server. Nothing is loaded from a third-party service during your visit."
+      },
+      {
+        "h": "External links"
+      },
+      {
+        "p": "The GitHub link opens a third-party site with its own privacy policy. The email link opens your own mail app. The full address of this site’s pages is not passed on to third-party sites."
+      },
+      {
+        "h": "Security"
+      },
+      {
+        "p": "The site is served over HTTPS with strict security headers and collects only what it strictly needs (data protection by design, GDPR art. 25 and 32)."
+      },
+      {
+        "h": "Your rights"
+      },
+      {
+        "p": "You have the right to access, rectify, erase, restrict, object and port your data, and to set instructions for what happens to your data after your death (art. 85 of the French Data Protection Act). You can withdraw your consent at any time: {settings}. For anything else, email {email}; I reply within one month. You can also lodge a complaint with the {cnil}."
+      }
+    ],
+    "cookies": [
+      {
+        "p": "This portfolio uses no third-party trackers: no advertising, no social media, no other company’s analytics. It only stores what is listed below in your browser."
+      },
+      {
+        "h": "Strictly necessary (no consent needed)"
+      },
+      {
+        "list": [
+          "consent — cookie that remembers your choices, so you are not asked on every page. Lifetime: 6 months.",
+          "theme — cookie set only if you pick the light or dark theme. Lifetime: 6 months.",
+          "intro — session storage that stops the intro from replaying during your visit. Cleared when you close the tab.",
+          "Admin area — session cookie for the site owner only, never set for visitors."
+        ]
+      },
+      {
+        "h": "Preferences (only if you accept them)"
+      },
+      {
+        "list": [
+          "lang — cookie that remembers your language, to bring you back to /fr, /en or /ar on your next visit. Lifetime: 6 months.",
+          "intro — cookie that stops the intro from replaying on your next visits. Lifetime: 6 months."
+        ]
+      },
+      {
+        "h": "Audience measurement (only if you accept it)"
+      },
+      {
+        "list": [
+          "vid — cookie holding a random identifier, to count unique visitors. Lifetime: 6 months.",
+          "sid — session storage that groups the pages of one visit. Cleared when you close the tab.",
+          "What is measured: pages viewed, time spent on each page, language, device type, browser family and referring site. Your IP address and exact browser are not recorded.",
+          "These statistics stay on this server, only I can see them, and they are deleted after 13 months."
+        ]
+      },
+      {
+        "h": "Your choices"
+      },
+      {
+        "p": "“Accept all” and “Refuse all” each take one click, with identical buttons, and “Customize” lets you choose each category. Refusing has no effect on your visit. Until you choose, nothing optional is stored. Your choices are kept for 6 months, then you are asked again."
+      },
+      {
+        "p": "You can change your mind at any time: {settings}. If you withdraw consent to audience measurement, the statistics linked to your browser are deleted straight away. You can also clear this data in your browser settings. See also the {privacy} page."
+      }
+    ]
+  }
+}

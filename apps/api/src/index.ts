@@ -12,7 +12,8 @@ import {
 import { z } from "zod";
 import { migrateDb } from "@thefakeadam/db";
 import { analyticsRoutes, purgeOldAnalytics } from "./analytics";
-import { auth } from "./auth";
+import { tFor } from "@thefakeadam/i18n";
+import { auth, trustedOrigins } from "./auth";
 import { contentRoutes } from "./content";
 import { env } from "./env";
 import { clientIp } from "./guards";
@@ -26,6 +27,8 @@ app.setSerializerCompiler(serializerCompiler);
 await migrateDb();
 await seedAdmin((m) => app.log.info(m));
 await seedContent((m) => app.log.info(m));
+// Logged so a sign-in "Invalid origin" is easy to diagnose: the browser's origin must be in this list.
+app.log.info(`Sign-in allowed from: ${trustedOrigins.join(", ")}`);
 await purgeOldAnalytics();
 setInterval(() => purgeOldAnalytics().catch((e) => app.log.error(e)), 24 * 60 * 60 * 1000).unref();
 
@@ -37,7 +40,21 @@ await app.register(cors, {
 
 // Every route: 300 requests / minute / IP. Analytics and setting tests are stricter (per route);
 // sign-in has its own Better Auth limit (5 / 15 min, src/auth.ts).
-await app.register(rateLimit, { max: 300, timeWindow: "1 minute", keyGenerator: clientIp });
+// Messages come from packages/i18n (admin.json). A limited request learns only that it was limited:
+// no remaining-attempts counter and no countdown in the answer.
+const tr = tFor("fr");
+await app.register(rateLimit, {
+  max: 300,
+  timeWindow: "1 minute",
+  keyGenerator: clientIp,
+  addHeaders: {
+    "x-ratelimit-limit": false,
+    "x-ratelimit-remaining": false,
+    "x-ratelimit-reset": false,
+    "retry-after": false,
+  },
+  errorResponseBuilder: () => ({ statusCode: 429, message: tr("admin:errors.rateLimited") }),
+});
 
 await app.register(swagger, {
   openapi: { info: { title: "thefakeadam API", version: "0.2.0" } },
@@ -75,12 +92,8 @@ app.setErrorHandler((err: FastifyError, _req, reply) => {
   const code =
     (err as { cause?: { code?: string }; code?: string }).cause?.code ??
     (err as { code?: string }).code;
-  if (code === "23505")
-    return reply.status(409).send({ error: "Cette valeur existe déjà (slug en double)." });
-  if (code === "23503")
-    return reply
-      .status(409)
-      .send({ error: "Élément encore utilisé : supprimez ou déplacez d’abord ses projets." });
+  if (code === "23505") return reply.status(409).send({ error: tr("admin:errors.duplicate") });
+  if (code === "23503") return reply.status(409).send({ error: tr("admin:errors.inUse") });
   if (err.validation) return reply.status(400).send({ error: err.message });
   if ((err.statusCode ?? 500) < 500)
     return reply.status(err.statusCode!).send({ error: err.message });

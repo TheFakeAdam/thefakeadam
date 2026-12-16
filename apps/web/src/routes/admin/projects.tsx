@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { omit } from "es-toolkit";
 import { projectInput, type Project } from "@thefakeadam/validation";
+import { useTranslation } from "react-i18next";
 import { CrudPage } from "../../components/admin/CrudPage";
 import { api } from "../../lib/api";
 
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/admin/projects")({
   },
   component: function Projects() {
     const { projects, categories } = Route.useLoaderData();
+    const { t } = useTranslation("admin", { keyPrefix: "projects" });
+    const { t: tCrud } = useTranslation("admin", { keyPrefix: "crud" });
     const categoryName = new Map(categories.map((c) => [c.id, c.name.fr]));
     // Grouped like the public page: by category, then by order.
     const rows = [...projects].sort(
@@ -23,31 +26,31 @@ export const Route = createFileRoute("/admin/projects")({
     );
     return (
       <CrudPage<Project>
-        title="Projets"
-        noun="projet"
-        intro="Les projets de la section 01, rangés par catégorie. Un projet non publié reste caché."
+        title={t("title")}
+        noun={t("noun")}
+        intro={t("intro")}
         rows={rows}
         schema={projectInput}
         columns={[
-          { label: "Catégorie", cell: (r) => categoryName.get(r.categoryId) ?? "—" },
-          { label: "Ordre", cell: (r) => r.sortOrder },
-          { label: "Titre", cell: (r) => r.title.fr },
-          { label: "Statut", cell: (r) => (r.published ? "Publié" : "Brouillon") },
+          { label: t("category"), cell: (r) => categoryName.get(r.categoryId) ?? "—" },
+          { label: t("order"), cell: (r) => r.sortOrder },
+          { label: t("titleField"), cell: (r) => r.title.fr },
+          { label: t("status"), cell: (r) => (r.published ? tCrud("published") : tCrud("draft")) },
         ]}
         fields={[
           {
             name: "categoryId",
-            label: "Catégorie",
+            label: t("category"),
             kind: "select",
             options: categories.map((c) => ({ value: c.id, label: c.name.fr })),
           },
-          { name: "title", label: "Titre", kind: "i18n" },
-          { name: "text", label: "Description", kind: "i18n", multiline: true },
-          { name: "stack", label: "Outils", kind: "i18n" },
-          { name: "tag", label: "Étiquette", kind: "i18n" },
-          { name: "url", label: "Lien (optionnel)", kind: "url", hint: "https://…" },
-          { name: "sortOrder", label: "Ordre dans la catégorie", kind: "number" },
-          { name: "published", label: "Publié", kind: "bool" },
+          { name: "title", label: t("titleField"), kind: "i18n" },
+          { name: "text", label: t("text"), kind: "i18n", multiline: true },
+          { name: "stack", label: t("stack"), kind: "i18n" },
+          { name: "tag", label: t("tag"), kind: "i18n" },
+          { name: "url", label: t("url"), kind: "url", hint: "https://…" },
+          { name: "sortOrder", label: t("sortOrder"), kind: "number" },
+          { name: "published", label: t("published"), kind: "bool" },
         ]}
         empty={() => ({
           categoryId: categories[0]?.id ?? "",

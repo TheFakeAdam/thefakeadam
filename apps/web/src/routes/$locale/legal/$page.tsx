@@ -2,12 +2,13 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Fragment, type ReactNode } from "react";
 import {
   isLocale,
-  legal,
   legalPages,
-  portfolio,
+  tFor,
+  type LegalBlock,
   type LegalPage,
   type Locale,
 } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import { Footer, Header } from "../../../components/Chrome";
 import { Icon } from "../../../components/Icon";
 import { openConsent } from "../../../lib/consent";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/$locale/legal/$page")({
   head: ({ params }) =>
     isLocale(params.locale) && isPage(params.page)
       ? {
-          meta: [{ title: `${legal[params.locale].titles[params.page]} — Abdelrahman Al-Khatib` }],
+          meta: [{ title: `${tFor(params.locale)(`legal:titles.${params.page}`)} — ${site.name}` }],
           links: alternates(`/legal/${params.page}`),
         }
       : {},
@@ -32,7 +33,8 @@ export const Route = createFileRoute("/$locale/legal/$page")({
 });
 
 /** Turns the `{email}`, `{cnil}`, `{privacy}`, `{cookies}`, `{settings}` tokens into links / a button. */
-function rich(text: string, locale: Locale): ReactNode {
+function Rich({ text, locale }: { text: string; locale: Locale }) {
+  const { t } = useTranslation(["site", "legal"]);
   const links: Record<string, ReactNode> = {
     email: <a href={`mailto:${site.email}`}>{site.email}</a>,
     cnil: (
@@ -42,17 +44,17 @@ function rich(text: string, locale: Locale): ReactNode {
     ),
     privacy: (
       <Link to="/$locale/legal/$page" params={{ locale, page: "privacy" }}>
-        {legal[locale].titles.privacy}
+        {t("legal:titles.privacy")}
       </Link>
     ),
     cookies: (
       <Link to="/$locale/legal/$page" params={{ locale, page: "cookies" }}>
-        {legal[locale].titles.cookies}
+        {t("legal:titles.cookies")}
       </Link>
     ),
     settings: (
       <button type="button" className="link-button" onClick={openConsent}>
-        {portfolio[locale].consent.settings}
+        {t("consent.settings")}
       </button>
     ),
   };
@@ -63,16 +65,19 @@ function rich(text: string, locale: Locale): ReactNode {
 
 function LegalPage() {
   const { locale, page } = Route.useRouteContext();
-  const t = legal[locale];
+  const { t, i18n } = useTranslation("legal");
+  // Read raw from the catalog: the {email}-style tokens are rendered by <Rich>, not interpolated.
+  const blocks = i18n.getResource(locale, "legal", `pages.${page}`) as LegalBlock[];
+  const prevails = i18n.getResource(locale, "legal", "prevails") as string | undefined;
   return (
     <div id="top" className="page">
       <Header locale={locale} />
       <main id="main" className="wrap legal">
-        <nav className="legal-side" aria-label={t.label}>
-          <p className="mono dim small">{t.label}</p>
+        <nav className="legal-side" aria-label={t("label")}>
+          <p className="mono dim small">{t("label")}</p>
           {legalPages.map((p) => (
             <Link key={p} to="/$locale/legal/$page" params={{ locale, page: p }}>
-              {t.titles[p]}
+              {t(`titles.${p}`)}
             </Link>
           ))}
           <Link
@@ -82,24 +87,28 @@ function LegalPage() {
             className="legal-back"
           >
             <Icon name="back" />
-            {t.back}
+            {t("back")}
           </Link>
         </nav>
         <article className="legal-body rise">
-          <p className="mono muted small">{t.updated}</p>
-          <h1 className="title">{t.titles[page]}</h1>
-          {"prevails" in t && <p className="legal-note">{t.prevails}</p>}
-          {t.pages[page].map((block, i) =>
+          <p className="mono muted small">{t("updated")}</p>
+          <h1 className="title">{t(`titles.${page}`)}</h1>
+          {prevails && <p className="legal-note">{prevails}</p>}
+          {blocks.map((block, i) =>
             "h" in block ? (
               <h2 key={i}>{block.h}</h2>
             ) : "list" in block ? (
               <ul key={i}>
                 {block.list.map((item) => (
-                  <li key={item}>{rich(item, locale)}</li>
+                  <li key={item}>
+                    <Rich text={item} locale={locale} />
+                  </li>
                 ))}
               </ul>
             ) : (
-              <p key={i}>{rich(block.p, locale)}</p>
+              <p key={i}>
+                <Rich text={block.p} locale={locale} />
+              </p>
             ),
           )}
         </article>

@@ -1,5 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { z } from "zod";
 
 // One page = one table: a list, a dialog form (create / edit) and delete. The form is checked
@@ -28,6 +29,10 @@ export function CrudPage<Row extends { id: string }>(props: {
   remove: (id: string) => Promise<Result>;
   noun: string;
 }) {
+  const { t } = useTranslation("admin", { keyPrefix: "crud" });
+  const { t: tAdmin } = useTranslation("admin");
+  const message = (error: unknown) =>
+    (error as { error?: string })?.error ?? tAdmin("errors.generic");
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const [editing, setEditing] = useState<{ id?: string; values: Values } | null>(null);
@@ -57,14 +62,14 @@ export function CrudPage<Row extends { id: string }>(props: {
     const { error } = await props.save(parsed.data, editing.id);
     if (error) return setErrors({ _: message(error) });
     close();
-    setNotice(editing.id ? "Modifications enregistrées." : "Ajout enregistré.");
+    setNotice(editing.id ? t("saved") : t("created"));
     await router.invalidate();
   };
 
   const remove = async (row: Row) => {
-    if (!confirm(`Supprimer cet élément (${props.noun}) ?`)) return;
+    if (!confirm(t("confirmDelete", { noun: props.noun }))) return;
     const { error } = await props.remove(row.id);
-    setNotice(error ? message(error) : "Élément supprimé.");
+    setNotice(error ? message(error) : t("deleted"));
     await router.invalidate();
   };
 
@@ -76,7 +81,7 @@ export function CrudPage<Row extends { id: string }>(props: {
           <p className="muted">{props.intro}</p>
         </div>
         <button type="button" className="pill solid" onClick={() => open()}>
-          + Ajouter
+          {t("add")}
         </button>
       </header>
       <output className="admin-notice">{notice}</output>
@@ -91,7 +96,7 @@ export function CrudPage<Row extends { id: string }>(props: {
                 </th>
               ))}
               <th scope="col">
-                <span className="sr-only">Actions</span>
+                <span className="sr-only">{t("actions")}</span>
               </th>
             </tr>
           </thead>
@@ -99,7 +104,7 @@ export function CrudPage<Row extends { id: string }>(props: {
             {props.rows.length === 0 && (
               <tr>
                 <td colSpan={props.columns.length + 1} className="muted">
-                  Rien pour l’instant.
+                  {t("empty")}
                 </td>
               </tr>
             )}
@@ -114,10 +119,10 @@ export function CrudPage<Row extends { id: string }>(props: {
                     className="pill"
                     onClick={() => open(row.id, props.toValues(row))}
                   >
-                    Modifier
+                    {t("edit")}
                   </button>
                   <button type="button" className="pill danger" onClick={() => remove(row)}>
-                    Supprimer
+                    {t("delete")}
                   </button>
                 </td>
               </tr>
@@ -135,7 +140,7 @@ export function CrudPage<Row extends { id: string }>(props: {
         {editing && (
           <form onSubmit={submit} noValidate>
             <h2 id="crud-title">
-              {editing.id ? `Modifier` : `Ajouter`} · {props.noun}
+              {t(editing.id ? "dialogEdit" : "dialogAdd", { noun: props.noun })}
             </h2>
             {props.fields.map((f) => (
               <FieldInput
@@ -151,10 +156,10 @@ export function CrudPage<Row extends { id: string }>(props: {
             </p>
             <div className="dialog-actions">
               <button type="button" className="pill" onClick={close}>
-                Annuler
+                {t("cancel")}
               </button>
               <button type="submit" className="pill solid">
-                Enregistrer
+                {t("save")}
               </button>
             </div>
           </form>
@@ -163,9 +168,6 @@ export function CrudPage<Row extends { id: string }>(props: {
     </section>
   );
 }
-
-const message = (error: unknown) =>
-  (error as { error?: string })?.error ?? "Une erreur est survenue.";
 
 const langs = [
   ["fr", "FR"],
@@ -184,6 +186,7 @@ function FieldInput({
   errors: Record<string, string>;
   onChange: (name: string, value: unknown) => void;
 }) {
+  const { t } = useTranslation("admin", { keyPrefix: "crud" });
   const error = errors[field.name];
   if (field.kind === "i18n") {
     const v = (value ?? { fr: "", en: "", ar: "" }) as I18n;
@@ -199,7 +202,7 @@ function FieldInput({
               lang={l}
               value={v[l]}
               rows={field.multiline ? 3 : undefined}
-              placeholder={l === "fr" ? "Requis" : "Vide = texte français"}
+              placeholder={l === "fr" ? t("required") : t("fallback")}
               aria-invalid={Boolean(errors[`${field.name}.${l}`]) || undefined}
               onChange={(e) => onChange(field.name, { ...v, [l]: e.target.value })}
             />

@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import type { Stats } from "@thefakeadam/validation";
 import { useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { api } from "../../lib/api";
 
@@ -34,18 +35,17 @@ function duration(ms: number) {
 }
 
 function Dashboard() {
+  const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
   const stats = Route.useLoaderData();
   const days = Route.useSearch({ select: (s) => s.days ?? 30 });
   return (
     <section className="admin-page">
       <header className="admin-head">
         <div>
-          <h1>Tableau de bord</h1>
-          <p className="muted">
-            Visiteurs ayant accepté la mesure d’audience uniquement. Données conservées 13 mois.
-          </p>
+          <h1>{t("title")}</h1>
+          <p className="muted">{t("intro")}</p>
         </div>
-        <nav className="segmented" aria-label="Période">
+        <nav className="segmented" aria-label={t("period")}>
           {periods.map((d) => (
             <Link
               key={d}
@@ -53,49 +53,55 @@ function Dashboard() {
               search={d === 30 ? {} : { days: d }}
               aria-current={d === days ? "true" : undefined}
             >
-              {d === 365 ? "1 an" : `${d} j`}
+              {d === 365 ? t("year") : t("days", { count: d })}
             </Link>
           ))}
         </nav>
       </header>
 
       {!stats ? (
-        <p className="admin-notice">
-          Impossible de charger les statistiques. L’API est-elle démarrée ?
-        </p>
+        <p className="admin-notice">{t("unavailable")}</p>
       ) : (
         <>
           <dl className="kpis">
-            <Kpi label="Visiteurs" value={nf.format(stats.visitors)} />
-            <Kpi label="Visites" value={nf.format(stats.sessions)} />
-            <Kpi label="Pages vues" value={nf.format(stats.pageViews)} />
-            <Kpi label="Durée moy. de visite" value={duration(stats.avgSessionMs)} />
-            <Kpi label="Temps moy. par page" value={duration(stats.avgPageMs)} />
-            <Kpi label="Rebond" value={pct.format(stats.bounceRate)} />
-            <Kpi label="En ligne (5 min)" value={nf.format(stats.activeNow)} live />
+            <Kpi label={t("kpi.visitors")} value={nf.format(stats.visitors)} />
+            <Kpi label={t("kpi.sessions")} value={nf.format(stats.sessions)} />
+            <Kpi label={t("kpi.pageViews")} value={nf.format(stats.pageViews)} />
+            <Kpi label={t("kpi.avgSession")} value={duration(stats.avgSessionMs)} />
+            <Kpi label={t("kpi.avgPage")} value={duration(stats.avgPageMs)} />
+            <Kpi label={t("kpi.bounce")} value={pct.format(stats.bounceRate)} />
+            <Kpi label={t("kpi.online")} value={nf.format(stats.activeNow)} live />
           </dl>
 
           <DailyChart daily={stats.daily} />
 
           <div className="admin-grid">
             <Table
-              title="Pages"
-              head={["Page", "Vues", "Temps moy."]}
+              title={t("pages")}
+              head={[t("page"), t("views"), t("avgTime")]}
               rows={stats.pages.map((p) => [
                 <code key="p">{p.path}</code>,
                 nf.format(p.views),
                 duration(p.avgMs),
               ])}
             />
-            <Breakdown title="Provenance" rows={stats.referrers} empty="Accès direct uniquement" />
-            <Breakdown title="Langues" rows={stats.locales} />
-            <Breakdown title="Appareils" rows={stats.devices} />
-            <Breakdown title="Navigateurs" rows={stats.browsers} />
+            <Breakdown title={t("referrers")} rows={stats.referrers} empty={t("directOnly")} />
+            <Breakdown title={t("locales")} rows={stats.locales} />
+            <Breakdown title={t("devices")} rows={stats.devices} />
+            <Breakdown title={t("browsers")} rows={stats.browsers} />
           </div>
 
           <Table
-            title="Dernières visites"
-            head={["Début", "Langue", "Appareil", "Navigateur", "Provenance", "Pages", "Durée"]}
+            title={t("recent")}
+            head={[
+              t("started"),
+              t("locale"),
+              t("device"),
+              t("browser"),
+              t("referrer"),
+              t("pages"),
+              t("duration"),
+            ]}
             rows={stats.recent.map((r) => [
               new Date(r.startedAt).toLocaleString("fr-FR", {
                 dateStyle: "short",
@@ -136,11 +142,12 @@ function Breakdown({
   rows: Stats["locales"];
   empty?: string;
 }) {
+  const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
   const total = rows.reduce((n, r) => n + r.count, 0) || 1;
   return (
     <Table
       title={title}
-      head={["", "Visites", "Part"]}
+      head={["", t("kpi.sessions"), t("share")]}
       empty={empty}
       rows={rows.map((r) => [
         <span key="k" className="share">
@@ -158,13 +165,14 @@ function Table({
   title,
   head,
   rows,
-  empty = "Aucune donnée sur la période.",
+  empty,
 }: {
   title: string;
   head: string[];
   rows: ReactNode[][];
   empty?: string;
 }) {
+  const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
   return (
     <section className="admin-card">
       <h2>{title}</h2>
@@ -183,7 +191,7 @@ function Table({
             {rows.length === 0 && (
               <tr>
                 <td colSpan={head.length} className="muted">
-                  {empty}
+                  {empty ?? t("noData")}
                 </td>
               </tr>
             )}
@@ -204,6 +212,7 @@ function Table({
 // Single series (visitors per day): neutral ink bars, 4px rounded tops anchored on the baseline,
 // a 2px gap between bars, a per-bar tooltip, and a table view for screen readers / exact values.
 function DailyChart({ daily }: { daily: Stats["daily"] }) {
+  const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
   const [hover, setHover] = useState<number | null>(null);
   const [asTable, setAsTable] = useState(false);
   const W = 720;
@@ -224,14 +233,14 @@ function DailyChart({ daily }: { daily: Stats["daily"] }) {
   return (
     <section className="admin-card chart-card">
       <header className="chart-head">
-        <h2>Visiteurs par jour</h2>
+        <h2>{t("chart.title")}</h2>
         <button
           type="button"
           className="pill"
           aria-pressed={asTable}
           onClick={() => setAsTable((v) => !v)}
         >
-          {asTable ? "Voir le graphique" : "Voir le tableau"}
+          {asTable ? t("chart.showChart") : t("chart.showTable")}
         </button>
       </header>
       {asTable ? (
@@ -239,9 +248,9 @@ function DailyChart({ daily }: { daily: Stats["daily"] }) {
           <table className="admin-table compact">
             <thead>
               <tr>
-                <th scope="col">Jour</th>
-                <th scope="col">Visiteurs</th>
-                <th scope="col">Visites</th>
+                <th scope="col">{t("chart.day")}</th>
+                <th scope="col">{t("kpi.visitors")}</th>
+                <th scope="col">{t("kpi.sessions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -257,18 +266,14 @@ function DailyChart({ daily }: { daily: Stats["daily"] }) {
         </div>
       ) : (
         <div className="chart" onMouseLeave={() => setHover(null)}>
-          <svg
-            viewBox={`0 0 ${W} ${H}`}
-            role="img"
-            aria-label={`Visiteurs par jour, maximum ${max}`}
-          >
-            {[0, 0.5, 1].map((t) => {
-              const y = pad.top + plotH * (1 - t);
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t("chart.label", { max })}>
+            {[0, 0.5, 1].map((share) => {
+              const y = pad.top + plotH * (1 - share);
               return (
-                <g key={t} className="chart-grid">
+                <g key={share} className="chart-grid">
                   <line x1={pad.left} x2={W} y1={y} y2={y} />
                   <text x={pad.left - 6} y={y} dy="0.32em" textAnchor="end">
-                    {Math.round(nice * t)}
+                    {Math.round(nice * share)}
                   </text>
                 </g>
               );
@@ -312,8 +317,8 @@ function DailyChart({ daily }: { daily: Stats["daily"] }) {
             >
               <strong>{fmtDay(hovered.date)}</strong>
               <span>
-                {nf.format(hovered.visitors)} visiteur{hovered.visitors > 1 ? "s" : ""} ·{" "}
-                {nf.format(hovered.sessions)} visite{hovered.sessions > 1 ? "s" : ""}
+                {t("chart.visitors", { count: hovered.visitors })} ·{" "}
+                {t("chart.sessions", { count: hovered.sessions })}
               </span>
             </div>
           )}

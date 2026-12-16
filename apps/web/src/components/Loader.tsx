@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { portfolio, type Locale } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import { rememberPreference } from "../lib/consent";
 
 // The whole intro runs in CSS (styles.css, "Loader"), so it plays and leaves even without JS.
@@ -17,8 +17,8 @@ const noop = () => () => {};
 // Set by the inline script in __root before first paint, and stable for the page's life.
 const seenBefore = () => document.documentElement.dataset.intro === "seen";
 
-export function Loader({ locale }: { locale: Locale }) {
-  const t = portfolio[locale].loader;
+export function Loader() {
+  const { t } = useTranslation();
   const [show, setShow] = useState(!played);
   const seen = useSyncExternalStore(noop, seenBefore, () => false);
   const root = useRef<HTMLDivElement>(null);
@@ -56,7 +56,7 @@ export function Loader({ locale }: { locale: Locale }) {
       <div className="loader-top">
         <span className="mono muted">thefakeadam.fr</span>
         <button type="button" className="pill" onClick={() => setShow(false)}>
-          {t.skip}
+          {t("loader.skip")}
         </button>
       </div>
       <svg className="loader-word" viewBox="0 0 1100 400" role="img" aria-label="ABDEL">
@@ -89,7 +89,7 @@ export function Loader({ locale }: { locale: Locale }) {
       </svg>
       <div className="loader-foot">
         <ol className="loader-lines mono">
-          {[...t.lines, t.loading].map((line, i) => (
+          {[...t("loader.lines", { returnObjects: true }), t("loader.loading")].map((line, i) => (
             <li key={line} style={{ animationDelay: `${0.05 + i * 0.28}s` }}>
               <span aria-hidden="true">&gt; </span>
               {line}
@@ -100,7 +100,7 @@ export function Loader({ locale }: { locale: Locale }) {
           <span ref={counter} className="mono">
             0000000
           </span>
-          <span className="mono muted">{t.counter}</span>
+          <span className="mono muted">{t("loader.counter")}</span>
           <span className="loader-bar" />
         </div>
       </div>

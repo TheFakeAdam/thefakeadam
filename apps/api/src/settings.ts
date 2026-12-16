@@ -7,9 +7,12 @@ import {
   type S3Input,
   type SmtpInput,
 } from "@thefakeadam/validation";
+import { tFor } from "@thefakeadam/i18n";
 import { requireAdmin } from "./guards";
 import { readSecret, writeSecret } from "./secrets";
 import type { App } from "./types";
+
+const tr = tFor("fr");
 
 type Smtp = z.infer<typeof smtpInput>;
 type S3 = z.infer<typeof s3Input>;
@@ -58,7 +61,7 @@ export function settingsRoutes(app: App) {
     async (req) => {
       const old = await readSecret<SmtpInput>("smtp");
       await writeSecret("smtp", { ...req.body, pass: req.body.pass || old?.pass || "" });
-      return { ok: true, message: "SMTP enregistré." };
+      return { ok: true, message: tr("admin:settings.smtp.saved") };
     },
   );
 
@@ -71,7 +74,7 @@ export function settingsRoutes(app: App) {
         ...req.body,
         secretAccessKey: req.body.secretAccessKey || old?.secretAccessKey || "",
       });
-      return { ok: true, message: "S3 enregistré." };
+      return { ok: true, message: tr("admin:settings.s3.saved") };
     },
   );
 
@@ -84,15 +87,15 @@ export function settingsRoutes(app: App) {
     },
     async (req) => {
       const c = await readSecret<Smtp>("smtp");
-      if (!c) return { ok: false, message: "Aucune configuration SMTP enregistrée." };
+      if (!c) return { ok: false, message: tr("admin:settings.smtp.missing") };
       try {
         await smtpTransport(c).sendMail({
           from: c.from,
           to: req.admin!.email,
-          subject: "Test SMTP — thefakeadam",
-          text: "La configuration SMTP du portfolio fonctionne.",
+          subject: tr("admin:settings.smtp.subject"),
+          text: tr("admin:settings.smtp.body"),
         });
-        return { ok: true, message: `E-mail de test envoyé à ${req.admin!.email}.` };
+        return { ok: true, message: tr("admin:settings.smtp.sent", { email: req.admin!.email }) };
       } catch (e) {
         return { ok: false, message: errorText(e) };
       }
@@ -108,10 +111,10 @@ export function settingsRoutes(app: App) {
     },
     async () => {
       const c = await readSecret<S3>("s3");
-      if (!c) return { ok: false, message: "Aucune configuration S3 enregistrée." };
+      if (!c) return { ok: false, message: tr("admin:settings.s3.missing") };
       try {
         await s3Client(c).list({ maxKeys: 1 });
-        return { ok: true, message: `Bucket « ${c.bucket} » accessible.` };
+        return { ok: true, message: tr("admin:settings.s3.ok", { bucket: c.bucket }) };
       } catch (e) {
         return { ok: false, message: errorText(e) };
       }

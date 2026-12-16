@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { omit } from "es-toolkit";
 import { journeyInput, type JourneyItem } from "@thefakeadam/validation";
+import { useTranslation } from "react-i18next";
 import { CrudPage } from "../../components/admin/CrudPage";
 import { api } from "../../lib/api";
 
@@ -8,25 +9,27 @@ export const Route = createFileRoute("/admin/journey")({
   loader: async () => (await api().GET("/api/admin/journey")).data ?? [],
   component: function Journey() {
     const rows = Route.useLoaderData();
+    const { t } = useTranslation("admin", { keyPrefix: "journey" });
+    const { t: tCrud } = useTranslation("admin", { keyPrefix: "crud" });
     return (
       <CrudPage<JourneyItem>
-        title="Parcours"
-        noun="étape"
-        intro="La frise « 03 / Parcours » de la page d’accueil et de /fr/journey."
+        title={t("title")}
+        noun={t("noun")}
+        intro={t("intro")}
         rows={rows}
         schema={journeyInput}
         columns={[
-          { label: "Ordre", cell: (r) => r.sortOrder },
-          { label: "Période", cell: (r) => r.period.fr },
-          { label: "Intitulé", cell: (r) => r.title.fr },
-          { label: "En cours", cell: (r) => (r.current ? "Oui" : "—") },
+          { label: t("order"), cell: (r) => r.sortOrder },
+          { label: t("period"), cell: (r) => r.period.fr },
+          { label: t("titleField"), cell: (r) => r.title.fr },
+          { label: t("current"), cell: (r) => (r.current ? tCrud("yes") : "—") },
         ]}
         fields={[
-          { name: "period", label: "Période et lieu", kind: "i18n" },
-          { name: "title", label: "Intitulé", kind: "i18n" },
-          { name: "text", label: "Description", kind: "i18n", multiline: true },
-          { name: "current", label: "Étape en cours (point plein)", kind: "bool" },
-          { name: "sortOrder", label: "Ordre d’affichage", kind: "number" },
+          { name: "period", label: t("periodField"), kind: "i18n" },
+          { name: "title", label: t("titleField"), kind: "i18n" },
+          { name: "text", label: t("text"), kind: "i18n", multiline: true },
+          { name: "current", label: t("currentField"), kind: "bool" },
+          { name: "sortOrder", label: t("sortOrder"), kind: "number" },
         ]}
         empty={() => ({
           period: { fr: "", en: "", ar: "" },

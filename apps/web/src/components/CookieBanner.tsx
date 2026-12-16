@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { portfolio, type Locale } from "@thefakeadam/i18n";
+import type { Locale } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import {
   bannerOpen,
   getConsent,
@@ -14,7 +15,7 @@ import {
  * lets the visitor pick each purpose. Client-only: it appears once the browser has read the cookie.
  */
 export function CookieBanner({ locale }: { locale: Locale }) {
-  const t = portfolio[locale].consent;
+  const { t } = useTranslation(undefined, { keyPrefix: "consent" });
   const open = useSyncExternalStore(subscribeConsent, bannerOpen, () => false);
   const [custom, setCustom] = useState<{ preferences: boolean; analytics: boolean } | null>(null);
 
@@ -26,32 +27,29 @@ export function CookieBanner({ locale }: { locale: Locale }) {
     setConsent({ preferences, analytics }, locale);
     setCustom(null);
   };
-  const toggles = [
-    ["preferences", t.preferences],
-    ["analytics", t.analytics],
-  ] as const;
+  const toggles = ["preferences", "analytics"] as const;
 
   return (
     <dialog open className="consent" aria-labelledby="consent-title">
-      <h2 id="consent-title">{t.title}</h2>
+      <h2 id="consent-title">{t("title")}</h2>
       {custom ? (
         <ul className="consent-list">
           <li>
             <label>
               <span>
-                <strong>{t.necessary.title}</strong>
-                <small>{t.necessary.text}</small>
+                <strong>{t("necessary.title")}</strong>
+                <small>{t("necessary.text")}</small>
               </span>
               <input type="checkbox" role="switch" aria-checked="true" checked disabled readOnly />
             </label>
-            <span className="mono small dim">{t.always}</span>
+            <span className="mono small dim">{t("always")}</span>
           </li>
-          {toggles.map(([key, copy]) => (
+          {toggles.map((key) => (
             <li key={key}>
               <label>
                 <span>
-                  <strong>{copy.title}</strong>
-                  <small>{copy.text}</small>
+                  <strong>{t(`${key}.title`)}</strong>
+                  <small>{t(`${key}.text`)}</small>
                 </span>
                 <input
                   type="checkbox"
@@ -66,15 +64,15 @@ export function CookieBanner({ locale }: { locale: Locale }) {
         </ul>
       ) : (
         <p>
-          {t.body}{" "}
+          {t("body")}{" "}
           <Link to="/$locale/legal/$page" params={{ locale, page: "cookies" }}>
-            {t.more}
+            {t("more")}
           </Link>
         </p>
       )}
       <div className="consent-actions">
         <button type="button" className="pill" onClick={() => choose(false, false)}>
-          {t.refuse}
+          {t("refuse")}
         </button>
         {custom ? (
           <button
@@ -82,11 +80,11 @@ export function CookieBanner({ locale }: { locale: Locale }) {
             className="pill"
             onClick={() => choose(custom.preferences, custom.analytics)}
           >
-            {t.save}
+            {t("save")}
           </button>
         ) : (
           <button type="button" className="pill" onClick={() => choose(true, true)}>
-            {t.accept}
+            {t("accept")}
           </button>
         )}
       </div>
@@ -96,7 +94,7 @@ export function CookieBanner({ locale }: { locale: Locale }) {
           className="link-button consent-customize"
           onClick={() => setCustom(getConsent() ?? { preferences: false, analytics: false })}
         >
-          {t.customize}
+          {t("customize")}
         </button>
       )}
     </dialog>

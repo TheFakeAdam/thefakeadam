@@ -1,0 +1,94 @@
+{
+  "categories": {
+    "web": "Développement web",
+    "design": "Design d’interfaces",
+    "video": "Vidéo & motion",
+    "management": "Gestion de projet"
+  },
+  "projects": [
+    {
+      "title": "Ce portfolio — thefakeadam.fr",
+      "text": "Monorepo Bun : front TanStack Start, API Fastify typée en OpenAPI, PostgreSQL. Trilingue FR / EN / AR, conforme RGPD, déployé avec Docker sur un VPS via Dokploy.",
+      "stack": "TypeScript · Fastify · PostgreSQL · Docker",
+      "tag": "En cours"
+    },
+    {
+      "title": "Maquettes d’interfaces web & mobile",
+      "text": "Parcours, grilles et composants conçus dans Figma avant l’intégration.",
+      "stack": "Figma",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Sites responsive",
+      "text": "Intégration de sites qui s’adaptent du téléphone au grand écran.",
+      "stack": "HTML5 · CSS3 · Bootstrap · JavaScript",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Charte graphique",
+      "text": "Une identité visuelle cohérente pour un projet de groupe : couleurs, typographies, règles d’usage.",
+      "stack": "Design graphique",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Vidéo & motion design",
+      "text": "Contenus vidéo et animations graphiques pour les projets de cours.",
+      "stack": "After Effects · Premiere",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Pilotage de projet",
+      "text": "Planning d’un projet de groupe, animation des réunions des projets tutorés, suivi des tâches et des versions du code.",
+      "stack": "Git · GitHub",
+      "tag": "BUT MMI"
+    }
+  ],
+  "journey": [
+    {
+      "when": "2025 — aujourd’hui · Meaux",
+      "title": "BUT Métiers du Multimédia et de l’Internet",
+      "text": "IUT de Marne-la-Vallée, site de Meaux. Développement web, design d’interfaces, projets tutorés en équipe."
+    },
+    {
+      "when": "2024 — 2025 · Chartres",
+      "title": "Caissier — Fournée de Bahar",
+      "text": "Caisse et encaissement, commandes et réassort en période d’affluence, service rapide avec l’équipe."
+    },
+    {
+      "when": "Missions ponctuelles",
+      "title": "Intérimaire — Adecco",
+      "text": "Missions menées dans le respect des consignes et des délais, adaptation rapide à chaque environnement."
+    },
+    {
+      "when": "2021 — 2024 · Chartres",
+      "title": "Baccalauréat général — Lycée Fulbert",
+      "text": "Spécialités NSI, Anglais littérature et SES. Semaine de langues (arabe). Obtenu en 2024."
+    }
+  ],
+  "skills": [
+    {
+      "k": "Frontend",
+      "v": "HTML5 / CSS3, Bootstrap, responsive design, JavaScript et TypeScript (bases), Python (bases)"
+    },
+    {
+      "k": "Backend & BDD",
+      "v": "Node.js, Fastify, PostgreSQL, Prisma, ORM et migrations de schémas"
+    },
+    {
+      "k": "Architecture",
+      "v": "API REST, monorepo, séparation front / back, choix Node.js / Fastify"
+    },
+    {
+      "k": "Déploiement",
+      "v": "Docker, Docker Compose, VPS, Dokploy, Git / GitHub, variables d’environnement"
+    },
+    {
+      "k": "Design",
+      "v": "Figma, Canva, Photoshop, InDesign, After Effects, Premiere, Blender (bases)"
+    },
+    {
+      "k": "IA & automatisation",
+      "v": "Claude, Codex, Cursor, Grok, intégration via MCP, automatisation de workflows"
+    }
+  ]
+}

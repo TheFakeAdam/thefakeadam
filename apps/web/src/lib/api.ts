@@ -1,3 +1,4 @@
+import { tFor } from "@thefakeadam/i18n";
 import { createIsomorphicFn } from "@tanstack/react-start";
 import { createApiClient } from "@thefakeadam/api-client";
 
@@ -10,7 +11,7 @@ const baseUrl = createIsomorphicFn()
 export const api = () => createApiClient(baseUrl(), { credentials: "include" });
 
 /** Reads `{ error }` from a failed call, for forms. */
-export const errorMessage = (error: unknown, fallback = "Une erreur est survenue.") =>
+export const errorMessage = (error: unknown, fallback = tFor("fr")("admin:errors.generic")) =>
   (error as { error?: string; message?: string } | undefined)?.error ??
   (error as { message?: string } | undefined)?.message ??
   fallback;

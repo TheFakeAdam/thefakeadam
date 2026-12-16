@@ -1,0 +1,146 @@
+{
+  "label": "Informations légales",
+  "back": "Retour au portfolio",
+  "updated": "Mise à jour : décembre 2026",
+  "titles": {
+    "mentions": "Mentions légales",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies"
+  },
+  "pages": {
+    "mentions": [
+      {
+        "p": "Éditeur du site : Abdelrahman Al-Khatib, étudiant en BUT Métiers du Multimédia et de l’Internet, Meaux (77)."
+      },
+      {
+        "p": "Contact : {email}."
+      },
+      {
+        "p": "Directeur de la publication : Abdelrahman Al-Khatib."
+      },
+      {
+        "h": "Hébergement"
+      },
+      {
+        "p": "Hostinger International Ltd, société à responsabilité limitée de droit chypriote, 61 Lordou Vironos str., 6023 Larnaca, Chypre. Téléphone : +370 645 03378. Site : hostinger.fr. Le site est déployé sur un serveur privé virtuel (VPS) Hostinger administré avec Dokploy."
+      },
+      {
+        "h": "Propriété intellectuelle"
+      },
+      {
+        "p": "Les textes, créations et éléments visuels de ce portfolio appartiennent à leur auteur, sauf mention contraire. Toute réutilisation nécessite son accord préalable."
+      }
+    ],
+    "privacy": [
+      {
+        "p": "Ce portfolio ne contient ni formulaire, ni compte, ni outil de mesure d’audience, ni publicité. Les seules données traitées sont celles que vous choisissez de m’envoyer par e-mail, les journaux techniques du serveur et, si vous les acceptez, vos préférences d’affichage et une mesure d’audience hébergée sur ce serveur."
+      },
+      {
+        "h": "Responsable du traitement"
+      },
+      {
+        "p": "Abdelrahman Al-Khatib, Meaux (77). Contact : {email}."
+      },
+      {
+        "h": "Données traitées et finalités"
+      },
+      {
+        "list": [
+          "Votre e-mail : adresse, nom et contenu du message, utilisés uniquement pour vous répondre. Base légale : mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD).",
+          "Journaux du serveur : adresse IP, date, page demandée, navigateur. Utilisés pour faire fonctionner et sécuriser le site. Base légale : intérêt légitime (art. 6.1.f du RGPD).",
+          "Préférences, si vous les acceptez : langue choisie et intro déjà vue, enregistrées dans votre navigateur (voir {cookies}). Base légale : votre consentement (art. 6.1.a du RGPD et art. 82 de la loi Informatique et Libertés).",
+          "Mesure d’audience, si vous l’acceptez : identifiant aléatoire, pages vues, temps passé, langue, type d’appareil, famille de navigateur et site d’origine, sans adresse IP. Utilisée pour savoir quelles pages sont lues et améliorer le site. Base légale : votre consentement (mêmes articles)."
+        ]
+      },
+      {
+        "p": "M’écrire est facultatif : aucune donnée n’est exigée pour consulter le site. Aucune décision automatisée ni aucun profilage n’est réalisé."
+      },
+      {
+        "h": "Durées de conservation"
+      },
+      {
+        "list": [
+          "E-mails : 12 mois après notre dernier échange, puis suppression.",
+          "Journaux du serveur : [DURÉE — à vérifier dans la configuration de l’hébergement].",
+          "Choix de cookies et préférences : 6 mois, puis votre choix vous est redemandé.",
+          "Mesure d’audience : 13 mois, puis suppression automatique ; supprimée aussitôt si vous retirez votre consentement."
+        ]
+      },
+      {
+        "h": "Destinataires et transferts"
+      },
+      {
+        "p": "Je suis le seul destinataire de vos messages et des statistiques d’audience, consultables uniquement dans un espace d’administration protégé. L’hébergeur (Hostinger) agit comme sous-traitant pour les journaux techniques. Ma messagerie est fournie par Google (Gmail) : vos e-mails peuvent être stockés aux États-Unis. Google adhère au Data Privacy Framework UE–États-Unis, reconnu par la décision d’adéquation de la Commission européenne du 10 juillet 2023."
+      },
+      {
+        "h": "Polices et ressources"
+      },
+      {
+        "p": "Les polices et les images sont servies depuis ce serveur. Aucune ressource n’est chargée depuis un service tiers pendant votre visite."
+      },
+      {
+        "h": "Liens externes"
+      },
+      {
+        "p": "Le lien GitHub ouvre un site tiers, soumis à sa propre politique de confidentialité. Le lien e-mail ouvre votre propre messagerie. L’adresse complète des pages de ce site n’est pas transmise aux sites tiers."
+      },
+      {
+        "h": "Sécurité"
+      },
+      {
+        "p": "Le site est servi en HTTPS avec des en-têtes de sécurité stricts, et ne collecte que le strict nécessaire (protection des données dès la conception, art. 25 et 32 du RGPD)."
+      },
+      {
+        "h": "Vos droits"
+      },
+      {
+        "p": "Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, ainsi que du droit de définir des directives sur le sort de vos données après votre décès (art. 85 de la loi Informatique et Libertés). Vous pouvez retirer votre consentement à tout moment : {settings}. Pour le reste, écrivez à {email} ; je réponds sous un mois. Vous pouvez aussi adresser une réclamation à la {cnil}."
+      }
+    ],
+    "cookies": [
+      {
+        "p": "Ce portfolio n’utilise aucun traceur tiers : ni publicité, ni réseau social, ni outil de mesure d’un autre service. Il n’enregistre dans votre navigateur que ce qui est listé ci-dessous."
+      },
+      {
+        "h": "Strictement nécessaires (sans consentement)"
+      },
+      {
+        "list": [
+          "consent — cookie qui mémorise vos choix, pour ne pas vous les redemander à chaque page. Durée : 6 mois.",
+          "theme — cookie créé seulement si vous choisissez le thème clair ou sombre. Durée : 6 mois.",
+          "intro — stockage de session qui évite de rejouer l’intro pendant votre visite. Effacé à la fermeture de l’onglet.",
+          "Espace d’administration — cookie de session réservé au propriétaire du site, jamais déposé chez les visiteurs."
+        ]
+      },
+      {
+        "h": "Préférences (seulement si vous les acceptez)"
+      },
+      {
+        "list": [
+          "lang — cookie qui mémorise votre langue, pour vous ramener sur /fr, /en ou /ar à votre retour. Durée : 6 mois.",
+          "intro — cookie qui évite de rejouer l’intro lors de vos prochaines visites. Durée : 6 mois."
+        ]
+      },
+      {
+        "h": "Mesure d’audience (seulement si vous l’acceptez)"
+      },
+      {
+        "list": [
+          "vid — cookie contenant un identifiant aléatoire, pour compter les visiteurs uniques. Durée : 6 mois.",
+          "sid — stockage de session qui regroupe les pages d’une même visite. Effacé à la fermeture de l’onglet.",
+          "Données mesurées : pages vues, temps passé sur chaque page, langue, type d’appareil, famille de navigateur et site d’origine. Votre adresse IP et votre navigateur exact ne sont pas enregistrés.",
+          "Ces statistiques restent sur ce serveur, ne sont visibles que par moi et sont supprimées après 13 mois."
+        ]
+      },
+      {
+        "h": "Vos choix"
+      },
+      {
+        "p": "« Tout accepter » et « Tout refuser » se font en un clic, avec des boutons identiques, et « Personnaliser » permet de choisir chaque catégorie. Refuser n’a aucune conséquence sur votre visite. Tant que vous n’avez pas choisi, rien d’optionnel n’est enregistré. Vos choix sont conservés 6 mois, puis vous sont redemandés."
+      },
+      {
+        "p": "Vous pouvez changer d’avis à tout moment : {settings}. Si vous retirez votre accord à la mesure d’audience, les statistiques liées à votre navigateur sont aussitôt supprimées. Vous pouvez aussi effacer ces données depuis les réglages de votre navigateur. Voir aussi la page {privacy}."
+      }
+    ]
+  }
+}

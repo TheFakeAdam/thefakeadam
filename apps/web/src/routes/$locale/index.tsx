@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { portfolio } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import { Footer, Header } from "../../components/Chrome";
 import { Icon } from "../../components/Icon";
 import { Loader } from "../../components/Loader";
@@ -34,39 +34,39 @@ const tools = [
 
 function Home() {
   const { locale } = Route.useRouteContext();
-  const t = portfolio[locale];
+  const { t } = useTranslation();
   const content = Route.useLoaderData();
   return (
     <div id="top">
       <a className="skip" href="#main">
-        {t.ui.skip}
+        {t("ui.skip")}
       </a>
-      <Loader locale={locale} />
+      <Loader />
       <Header locale={locale} />
       <main id="main">
         <section className="hero cells" aria-labelledby="hero-title">
           {/* Three layers, all centred: the drawing, a low-opacity scrim, then the copy. */}
-          <Statue locale={locale} />
+          <Statue />
           <div className="hero-scrim" aria-hidden="true" />
           <div className="wrap hero-copy">
             <p className="status mono rise">
               <span className="signal" aria-hidden="true" />
-              {t.hero.status}
+              {t("hero.status")}
             </p>
             <h1 id="hero-title" className="display rise d1">
-              {t.hero.title[0]}
+              {t("hero.title")}
               <br />
-              <span className="dim-2">{t.hero.title[1]}</span>
+              <span className="dim-2">{t("hero.subtitle")}</span>
             </h1>
-            <p className="lede rise d2">{t.hero.lede}</p>
+            <p className="lede rise d2">{t("hero.lede")}</p>
             <div className="actions rise d3">
               <Link className="pill solid lg" to="/$locale/projects" params={{ locale }}>
-                {t.hero.work}
+                {t("hero.work")}
                 <Icon name="out" />
               </Link>
               <a className="pill lg" href={site.cv} download>
                 <Icon name="download" />
-                {t.hero.cv}
+                {t("hero.cv")}
               </a>
             </div>
           </div>
@@ -86,9 +86,9 @@ function Home() {
         </div>
 
         <ProjectsSection locale={locale} content={content} />
-        <AboutSection locale={locale} />
+        <AboutSection />
         <JourneySection locale={locale} content={content} />
-        <ContactSection locale={locale} />
+        <ContactSection />
       </main>
       <Footer locale={locale} />
     </div>

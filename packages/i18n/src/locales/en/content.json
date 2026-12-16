@@ -1,0 +1,94 @@
+{
+  "categories": {
+    "web": "Web development",
+    "design": "Interface design",
+    "video": "Video & motion",
+    "management": "Project management"
+  },
+  "projects": [
+    {
+      "title": "This portfolio — thefakeadam.fr",
+      "text": "Bun monorepo: TanStack Start front end, Fastify API typed with OpenAPI, PostgreSQL. Trilingual (FR / EN / AR), GDPR-compliant, deployed with Docker on a VPS through Dokploy.",
+      "stack": "TypeScript · Fastify · PostgreSQL · Docker",
+      "tag": "In progress"
+    },
+    {
+      "title": "Web & mobile interface mockups",
+      "text": "User flows, grids and components designed in Figma before development.",
+      "stack": "Figma",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Responsive websites",
+      "text": "Sites built to adapt from phone to large screens.",
+      "stack": "HTML5 · CSS3 · Bootstrap · JavaScript",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Visual identity guidelines",
+      "text": "A consistent visual identity for a group project: colours, typography and usage rules.",
+      "stack": "Graphic design",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Video & motion design",
+      "text": "Video content and motion graphics for coursework.",
+      "stack": "After Effects · Premiere",
+      "tag": "BUT MMI"
+    },
+    {
+      "title": "Project coordination",
+      "text": "Planned a group project, led tutored-project team meetings, tracked tasks and code versions.",
+      "stack": "Git · GitHub",
+      "tag": "BUT MMI"
+    }
+  ],
+  "journey": [
+    {
+      "when": "2025 — present · Meaux",
+      "title": "BUT Multimedia and Internet (MMI)",
+      "text": "IUT de Marne-la-Vallée, Meaux campus. Web development, interface design, tutored team projects."
+    },
+    {
+      "when": "2024 — 2025 · Chartres",
+      "title": "Cashier — Fournée de Bahar",
+      "text": "Till and payments, orders and restocking during rush hours, fast service with the team."
+    },
+    {
+      "when": "Occasional assignments",
+      "title": "Temp worker — Adecco",
+      "text": "Assignments carried out to instructions and deadlines, adapting quickly to each workplace."
+    },
+    {
+      "when": "2021 — 2024 · Chartres",
+      "title": "French general baccalaureate — Lycée Fulbert",
+      "text": "Majors in computer science (NSI), English literature and economics & social sciences. Arabic language week. Graduated in 2024."
+    }
+  ],
+  "skills": [
+    {
+      "k": "Frontend",
+      "v": "HTML5 / CSS3, Bootstrap, responsive design, JavaScript and TypeScript (basics), Python (basics)"
+    },
+    {
+      "k": "Backend & databases",
+      "v": "Node.js, Fastify, PostgreSQL, Prisma, ORMs and schema migrations"
+    },
+    {
+      "k": "Architecture",
+      "v": "REST APIs, monorepos, front / back separation, Node.js / Fastify choices"
+    },
+    {
+      "k": "Deployment",
+      "v": "Docker, Docker Compose, VPS, Dokploy, Git / GitHub, environment variables"
+    },
+    {
+      "k": "Design",
+      "v": "Figma, Canva, Photoshop, InDesign, After Effects, Premiere, Blender (basics)"
+    },
+    {
+      "k": "AI & automation",
+      "v": "Claude, Codex, Cursor, Grok, MCP integrations, workflow automation"
+    }
+  ]
+}

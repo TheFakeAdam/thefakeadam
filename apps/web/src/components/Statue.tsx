@@ -1,4 +1,4 @@
-import { portfolio, type Locale } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import { usePauseOffscreen } from "./usePauseOffscreen";
 
 // Abdel seen from behind, as a stone statue at his desk. Hand-drawn SVG, no 3D. Motion is CSS only
@@ -42,12 +42,12 @@ const code: [string, string][] = [
   ["▍", "#ededed"],
 ];
 
-export function Statue({ locale }: { locale: Locale }) {
-  const t = portfolio[locale].statue;
+export function Statue() {
+  const { t } = useTranslation();
   const ref = usePauseOffscreen<HTMLElement>();
   return (
     <figure ref={ref} className="statue">
-      <svg viewBox="0 0 720 820" role="img" aria-label={t.alt}>
+      <svg viewBox="0 0 720 820" role="img" aria-label={t("statue.alt")}>
         <defs>
           <radialGradient id="st-skin" cx=".4" cy=".2" r=".9">
             <stop offset="0" stopColor="#c9c8c3" />

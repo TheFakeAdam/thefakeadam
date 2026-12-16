@@ -1,4 +1,4 @@
-import { defaultLocale, isLocale, locales, type Locale } from "@thefakeadam/i18n";
+import { defaultLocale, isLocale, locales, tFor } from "@thefakeadam/i18n";
 
 export const site = {
   name: "Abdelrahman Al-Khatib",
@@ -16,5 +16,5 @@ export const alternates = (path = "") => [
 ];
 
 /** "Projets — Abdelrahman Al-Khatib" for a section page. */
-export const pageTitle = (locale: string, label: (l: Locale) => string) =>
-  `${label(isLocale(locale) ? locale : defaultLocale)} — ${site.name}`;
+export const pageTitle = (locale: string, page: "work" | "about" | "journey" | "contact") =>
+  `${tFor(isLocale(locale) ? locale : defaultLocale)(`nav.${page}`)} — ${site.name}`;

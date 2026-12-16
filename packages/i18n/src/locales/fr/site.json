@@ -1,0 +1,131 @@
+{
+  "brand": {
+    "long": "Abdelrahman Al-Khatib",
+    "short": "Abdel Al-Khatib"
+  },
+  "meta": {
+    "title": "Abdelrahman Al-Khatib — Développeur fullstack",
+    "description": "Portfolio d’Abdelrahman Al-Khatib, étudiant en BUT MMI à Meaux. Développement web fullstack et design d’interfaces. Recherche un stage de 10 à 12 semaines."
+  },
+  "ui": {
+    "skip": "Aller au contenu",
+    "navLabel": "Navigation principale",
+    "langLabel": "Langue",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "top": "Haut de page",
+    "legalNav": "Informations légales",
+    "noTrackers": "0 traceur tiers · 0 pub"
+  },
+  "nav": {
+    "work": "Projets",
+    "about": "À propos",
+    "journey": "Parcours",
+    "contact": "Contact"
+  },
+  "loader": {
+    "lines": [
+      "Bonjour.",
+      "Je m’appelle Abdelrahman Al-Khatib.",
+      "Étudiant en BUT MMI, développeur fullstack — du pixel au serveur."
+    ],
+    "loading": "Chargement du portfolio…",
+    "ready": "Prêt.",
+    "skip": "Passer l’intro",
+    "counter": "chargement"
+  },
+  "hero": {
+    "status": "Disponible · stage de 10 à 12 semaines",
+    "title": "Développeur fullstack.",
+    "subtitle": "Du pixel au serveur.",
+    "lede": "Je m’appelle Abdelrahman, étudiant en 2ᵉ année de BUT MMI à Meaux. Je conçois des interfaces dans Figma, je les code en TypeScript et je les mets en ligne moi-même.",
+    "work": "Voir les projets",
+    "cv": "Télécharger le CV"
+  },
+  "work": {
+    "label": "01 / Projets",
+    "title": "Ce que j’ai construit.",
+    "school": "BUT MMI · IUT de Marne-la-Vallée"
+  },
+  "about": {
+    "label": "02 / À propos",
+    "title": "Abdelrahman Al-Khatib.",
+    "aside": "Abdel, pour faire court.",
+    "body": "Étudiant en 2ᵉ année de BUT Métiers du Multimédia et de l’Internet, je suis passionné par le développement web et les dispositifs interactifs. J’aime suivre un projet de la première maquette jusqu’à sa mise en ligne. En équipe, je prends en charge le planning, les réunions et le suivi du code sur GitHub.",
+    "facts": [
+      {
+        "k": "Langues",
+        "v": "Arabe (maternelle) · Français (courant) · Anglais (diplôme Cambridge)"
+      },
+      {
+        "k": "Mobilité",
+        "v": "Meaux (77) · Permis B"
+      },
+      {
+        "k": "Qualités",
+        "v": "Autonome · Esprit d’équipe"
+      },
+      {
+        "k": "Loisirs",
+        "v": "Lecture · Musique · Écriture · Cinéma"
+      }
+    ],
+    "portraitAlt": "Abdelrahman Al-Khatib en chemise noire, mains dans les poches, devant un mur noir texturé"
+  },
+  "journey": {
+    "label": "03 / Parcours",
+    "title": "Formation & expériences."
+  },
+  "skills": {
+    "label": "03.1 / Compétences",
+    "title": "La boîte à outils."
+  },
+  "contact": {
+    "label": "04 / Contact",
+    "title": "Un stage dans votre équipe ?",
+    "body": "Je cherche un stage de 10 à 12 semaines en développement web et dispositifs interactifs. Écrivez-moi, je réponds vite.",
+    "email": "Me contacter",
+    "cv": "Télécharger le CV",
+    "github": "GitHub"
+  },
+  "statue": {
+    "alt": "Dessin d’Abdel vu de dos, assis devant son écran de code"
+  },
+  "consent": {
+    "title": "Cookies & préférences",
+    "body": "Avec votre accord, je mémorise vos préférences et je mesure l’audience du site, sans service tiers ni publicité. Refuser n’a aucune conséquence sur votre visite.",
+    "accept": "Tout accepter",
+    "refuse": "Tout refuser",
+    "more": "En savoir plus",
+    "settings": "Gérer les cookies",
+    "customize": "Personnaliser",
+    "save": "Enregistrer mes choix",
+    "always": "Toujours actif",
+    "necessary": {
+      "title": "Strictement nécessaires",
+      "text": "Votre choix de cookies, le thème choisi et l’intro déjà vue pendant la session."
+    },
+    "preferences": {
+      "title": "Préférences",
+      "text": "Mémoriser votre langue et ne plus rejouer l’intro, pendant 6 mois."
+    },
+    "analytics": {
+      "title": "Mesure d’audience",
+      "text": "Pages vues, temps passé, type d’appareil, navigateur et site d’origine, avec un identifiant aléatoire. Sans adresse IP, sur ce serveur uniquement, conservé 13 mois au plus."
+    }
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "pages": {
+    "projectCount_one": "{count} projet",
+    "projectCount_other": "{count} projets",
+    "back": "Toutes les catégories",
+    "empty": "Aucun projet publié dans cette catégorie pour l’instant.",
+    "open": "Voir le projet",
+    "all": "Voir toutes les catégories"
+  }
+}

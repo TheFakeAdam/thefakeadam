@@ -1,6 +1,7 @@
 import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import { legal, legalPages, locales, portfolio, type Locale } from "@thefakeadam/i18n";
+import { legalPages, locales, type Locale } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import { openConsent } from "../lib/consent";
 import { site } from "../site";
 import { Icon } from "./Icon";
@@ -12,8 +13,9 @@ const langNames: Record<Locale, string> = { fr: "FR", en: "EN", ar: "ع" };
 function LocaleSwitch({ locale }: { locale: Locale }) {
   const pathname = useLocation({ select: (l) => l.pathname });
   const router = useRouter();
+  const { t } = useTranslation();
   return (
-    <nav className="locales" aria-label={portfolio[locale].ui.langLabel}>
+    <nav className="locales" aria-label={t("ui.langLabel")}>
       {locales.map((lang) => (
         <a
           key={lang}
@@ -34,7 +36,7 @@ function LocaleSwitch({ locale }: { locale: Locale }) {
 }
 
 export function Header({ locale }: { locale: Locale }) {
-  const t = portfolio[locale];
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   // Each section has its own page: /fr/projects, /fr/about, /fr/journey, /fr/contact.
   const nav = (
@@ -53,25 +55,23 @@ export function Header({ locale }: { locale: Locale }) {
       onClick={() => setOpen(false)}
     >
       <span className="mono dim">0{i + 1} </span>
-      {t.nav[id]}
+      {t(`nav.${id}`)}
     </Link>
   ));
   return (
     <header className="masthead">
       <div className="wrap masthead-row">
         <Link to="/$locale" params={{ locale }} activeOptions={{ exact: true }} className="brand">
-          <span className="brand-long">
-            {locale === "ar" ? "عبد الرحمن الخطيب" : "Abdelrahman Al-Khatib"}
-          </span>
-          <span className="brand-short">{locale === "ar" ? "عبد الخطيب" : "Abdel Al-Khatib"}</span>
+          <span className="brand-long">{t("brand.long")}</span>
+          <span className="brand-short">{t("brand.short")}</span>
           <span className="dim">.</span>
         </Link>
-        <nav className="desktop-nav" aria-label={t.ui.navLabel}>
+        <nav className="desktop-nav" aria-label={t("ui.navLabel")}>
           {nav}
         </nav>
         <div className="masthead-tools">
           <LocaleSwitch locale={locale} />
-          <ThemeToggle locale={locale} />
+          <ThemeToggle />
           <a className="pill cv-pill" href={site.cv} download>
             <Icon name="download" />
             CV
@@ -81,14 +81,14 @@ export function Header({ locale }: { locale: Locale }) {
             className="pill icon-pill menu-button"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? t.ui.menuClose : t.ui.menuOpen}
+            aria-label={open ? t("ui.menuClose") : t("ui.menuOpen")}
             onClick={() => setOpen(!open)}
           >
             <Icon name={open ? "close" : "menu"} size={18} />
           </button>
         </div>
       </div>
-      <nav id="mobile-nav" className="mobile-nav" aria-label={t.ui.navLabel} hidden={!open}>
+      <nav id="mobile-nav" className="mobile-nav" aria-label={t("ui.navLabel")} hidden={!open}>
         {nav}
         <a href={site.cv} download>
           <Icon name="download" /> CV
@@ -99,26 +99,26 @@ export function Header({ locale }: { locale: Locale }) {
 }
 
 export function Footer({ locale }: { locale: Locale }) {
-  const { ui: t, consent } = portfolio[locale];
+  const { t } = useTranslation(["site", "legal"]);
   return (
     <footer className="site-footer">
       <div className="wrap footer-row">
         <span className="footer-name">
-          {locale === "ar" ? "عبد الرحمن الخطيب" : "Abdelrahman Al-Khatib"}
+          {t("brand.long")}
           <span className="dim">.</span> <span className="muted">© 2026</span>
         </span>
-        <nav aria-label={t.legalNav} className="footer-links">
+        <nav aria-label={t("ui.legalNav")} className="footer-links">
           {legalPages.map((page) => (
             <Link key={page} to="/$locale/legal/$page" params={{ locale, page }}>
-              {legal[locale].titles[page]}
+              {t(`legal:titles.${page}`)}
             </Link>
           ))}
           <button type="button" className="link-button" onClick={openConsent}>
-            {consent.settings}
+            {t("consent.settings")}
           </button>
         </nav>
-        <span className="mono muted small">{t.noTrackers}</span>
-        <a className="pill icon-pill" href="#top" aria-label={t.top}>
+        <span className="mono muted small">{t("ui.noTrackers")}</span>
+        <a className="pill icon-pill" href="#top" aria-label={t("ui.top")}>
           <Icon name="up" />
         </a>
       </div>

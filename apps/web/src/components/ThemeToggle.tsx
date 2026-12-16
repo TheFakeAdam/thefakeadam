@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { portfolio, type Locale } from "@thefakeadam/i18n";
+import { useTranslation } from "react-i18next";
 import { getTheme, setTheme, subscribeTheme, type Theme } from "../lib/theme";
 
 const next: Record<Theme, Theme> = { system: "light", light: "dark", dark: "system" };
@@ -15,15 +15,15 @@ const icons: Record<Theme, React.ReactNode> = {
 };
 
 /** Cycles system → light → dark. Its label always says the current theme. */
-export function ThemeToggle({ locale }: { locale: Locale | "fr" }) {
-  const t = portfolio[locale].theme;
+export function ThemeToggle() {
+  const { t } = useTranslation();
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "system" as Theme);
   return (
     <button
       type="button"
       className="pill icon-pill theme-toggle"
-      aria-label={`${t.label} : ${t[theme]}`}
-      title={`${t.label} : ${t[theme]}`}
+      aria-label={`${t("theme.label")} : ${t(`theme.${theme}`)}`}
+      title={`${t("theme.label")} : ${t(`theme.${theme}`)}`}
       onClick={() => setTheme(next[theme])}
     >
       <svg

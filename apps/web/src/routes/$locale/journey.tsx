@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { portfolio } from "@thefakeadam/i18n";
 import { JourneySection, SectionPage } from "../../components/Sections";
 import { loadContent } from "../../lib/content";
 import { alternates, pageTitle } from "../../site";
@@ -7,7 +6,7 @@ import { alternates, pageTitle } from "../../site";
 export const Route = createFileRoute("/$locale/journey")({
   loader: loadContent,
   head: ({ params }) => ({
-    meta: [{ title: pageTitle(params.locale, (l) => portfolio[l].nav.journey) }],
+    meta: [{ title: pageTitle(params.locale, "journey") }],
     links: alternates("/journey"),
   }),
   component: function JourneyPage() {

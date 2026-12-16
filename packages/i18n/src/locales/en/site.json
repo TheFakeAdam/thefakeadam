@@ -1,0 +1,131 @@
+{
+  "brand": {
+    "long": "Abdelrahman Al-Khatib",
+    "short": "Abdel Al-Khatib"
+  },
+  "meta": {
+    "title": "Abdelrahman Al-Khatib — Fullstack developer",
+    "description": "Portfolio of Abdelrahman Al-Khatib, a Multimedia & Internet (BUT MMI) student in Meaux, France. Fullstack web development and interface design. Looking for a 10–12 week internship."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "navLabel": "Main navigation",
+    "langLabel": "Language",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "top": "Back to top",
+    "legalNav": "Legal information",
+    "noTrackers": "0 third-party trackers · 0 ads"
+  },
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "journey": "Journey",
+    "contact": "Contact"
+  },
+  "loader": {
+    "lines": [
+      "Hello.",
+      "My name is Abdelrahman Al-Khatib.",
+      "BUT MMI student, fullstack developer — from pixel to server."
+    ],
+    "loading": "Loading the portfolio…",
+    "ready": "Ready.",
+    "skip": "Skip intro",
+    "counter": "loading"
+  },
+  "hero": {
+    "status": "Available · 10–12 week internship",
+    "title": "Fullstack developer.",
+    "subtitle": "From pixel to server.",
+    "lede": "I’m Abdelrahman, a second-year BUT MMI student in Meaux, France. I design interfaces in Figma, build them in TypeScript and ship them myself.",
+    "work": "See my work",
+    "cv": "Download CV"
+  },
+  "work": {
+    "label": "01 / Work",
+    "title": "What I’ve built.",
+    "school": "BUT MMI · IUT de Marne-la-Vallée"
+  },
+  "about": {
+    "label": "02 / About",
+    "title": "Abdelrahman Al-Khatib.",
+    "aside": "Abdel for short.",
+    "body": "I’m a second-year student in the BUT Multimedia and Internet programme, passionate about web development and interactive media. I like following a project from the first mockup to the day it goes live. In teams, I handle planning, meetings and tracking our code on GitHub.",
+    "facts": [
+      {
+        "k": "Languages",
+        "v": "Arabic (native) · French (fluent) · English (Cambridge certificate)"
+      },
+      {
+        "k": "Mobility",
+        "v": "Meaux, France · Driving licence"
+      },
+      {
+        "k": "Qualities",
+        "v": "Independent · Team player"
+      },
+      {
+        "k": "Interests",
+        "v": "Reading · Music · Writing · Cinema"
+      }
+    ],
+    "portraitAlt": "Abdelrahman Al-Khatib in a black shirt, hands in pockets, in front of a textured black wall"
+  },
+  "journey": {
+    "label": "03 / Journey",
+    "title": "Education & experience."
+  },
+  "skills": {
+    "label": "03.1 / Skills",
+    "title": "The toolbox."
+  },
+  "contact": {
+    "label": "04 / Contact",
+    "title": "An internship on your team?",
+    "body": "I’m looking for a 10–12 week internship in web development and interactive media. Drop me a line — I reply quickly.",
+    "email": "Get in touch",
+    "cv": "Download CV",
+    "github": "GitHub"
+  },
+  "statue": {
+    "alt": "Drawing of Abdel seen from behind, sitting at his code screen"
+  },
+  "consent": {
+    "title": "Cookies & preferences",
+    "body": "With your consent, I remember your preferences and measure the site’s audience, with no third-party service and no advertising. Refusing has no effect on your visit.",
+    "accept": "Accept all",
+    "refuse": "Refuse all",
+    "more": "Learn more",
+    "settings": "Cookie settings",
+    "customize": "Customize",
+    "save": "Save my choices",
+    "always": "Always on",
+    "necessary": {
+      "title": "Strictly necessary",
+      "text": "Your cookie choice, your theme and whether you have seen the intro this session."
+    },
+    "preferences": {
+      "title": "Preferences",
+      "text": "Remember your language and skip the intro, for 6 months."
+    },
+    "analytics": {
+      "title": "Audience measurement",
+      "text": "Pages viewed, time spent, device type, browser and referring site, with a random identifier. No IP address, on this server only, kept 13 months at most."
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "pages": {
+    "projectCount_one": "{count} project",
+    "projectCount_other": "{count} projects",
+    "back": "All categories",
+    "empty": "No published projects in this category yet.",
+    "open": "Open project",
+    "all": "See all categories"
+  }
+}

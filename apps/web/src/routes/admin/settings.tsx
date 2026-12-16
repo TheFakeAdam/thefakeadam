@@ -1,6 +1,7 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { s3Input, smtpInput } from "@thefakeadam/validation";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { z } from "zod";
 import { api, errorMessage } from "../../lib/api";
 
@@ -14,21 +15,18 @@ type Status = { ok: boolean; message: string } | null;
 
 function Settings() {
   const { smtp, s3 } = Route.useLoaderData();
+  const { t } = useTranslation("admin", { keyPrefix: "settings" });
   return (
     <section className="admin-page">
       <header className="admin-head">
         <div>
-          <h1>SMTP &amp; S3</h1>
-          <p className="muted">
-            Les mots de passe et clés sont chiffrés (AES-256-GCM) avant d’être enregistrés et ne
-            sont jamais renvoyés au navigateur. Laissez un champ secret vide pour conserver la
-            valeur actuelle.
-          </p>
+          <h1>{t("title")}</h1>
+          <p className="muted">{t("intro")}</p>
         </div>
       </header>
       <div className="admin-grid two">
         <SettingsForm
-          title="Serveur SMTP"
+          title={t("smtp.title")}
           schema={smtpInput}
           secretName="pass"
           hasSecret={smtp?.hasPassword ?? false}
@@ -41,19 +39,19 @@ function Settings() {
             from: smtp?.from ?? "",
           }}
           fields={[
-            ["host", "Hôte", "text", "smtp.hostinger.com"],
-            ["port", "Port", "number", "465 (SSL) ou 587 (STARTTLS)"],
-            ["secure", "Connexion SSL/TLS directe (port 465)", "bool"],
-            ["user", "Utilisateur", "text"],
-            ["pass", "Mot de passe", "password"],
-            ["from", "Expéditeur", "text", "Abdel <contact@domaine.fr>"],
+            ["host", t("smtp.host"), "text", "smtp.hostinger.com"],
+            ["port", t("smtp.port"), "number", t("smtp.portHint")],
+            ["secure", t("smtp.secure"), "bool"],
+            ["user", t("smtp.user"), "text"],
+            ["pass", t("smtp.pass"), "password"],
+            ["from", t("smtp.from"), "text", t("smtp.fromHint")],
           ]}
           save={(body) => api().PUT("/api/admin/settings/smtp", { body: body as never })}
           test={() => api().POST("/api/admin/settings/smtp/test")}
-          testLabel="Envoyer un e-mail de test"
+          testLabel={t("smtp.test")}
         />
         <SettingsForm
-          title="Stockage S3 / MinIO"
+          title={t("s3.title")}
           schema={s3Input}
           secretName="secretAccessKey"
           hasSecret={s3?.hasSecret ?? false}
@@ -65,15 +63,15 @@ function Settings() {
             secretAccessKey: "",
           }}
           fields={[
-            ["endpoint", "Endpoint", "url", "https://minio.domaine.fr"],
-            ["region", "Région", "text"],
-            ["bucket", "Bucket", "text"],
-            ["accessKeyId", "Access key ID", "text"],
-            ["secretAccessKey", "Secret access key", "password"],
+            ["endpoint", t("s3.endpoint"), "url", "https://minio.domaine.fr"],
+            ["region", t("s3.region"), "text"],
+            ["bucket", t("s3.bucket"), "text"],
+            ["accessKeyId", t("s3.accessKeyId"), "text"],
+            ["secretAccessKey", t("s3.secretAccessKey"), "password"],
           ]}
           save={(body) => api().PUT("/api/admin/settings/s3", { body: body as never })}
           test={() => api().POST("/api/admin/settings/s3/test")}
-          testLabel="Tester l’accès au bucket"
+          testLabel={t("s3.test")}
         />
       </div>
     </section>
@@ -93,6 +91,8 @@ function SettingsForm(props: {
   test: () => Promise<{ data?: { ok: boolean; message: string }; error?: unknown }>;
   testLabel: string;
 }) {
+  const { t } = useTranslation("admin", { keyPrefix: "settings" });
+  const { t: tCrud } = useTranslation("admin", { keyPrefix: "crud" });
   const router = useRouter();
   const [values, setValues] = useState(props.initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -113,7 +113,7 @@ function SettingsForm(props: {
     const { error } = await props.save(parsed.data);
     setBusy(false);
     setStatus(
-      error ? { ok: false, message: errorMessage(error) } : { ok: true, message: "Enregistré." },
+      error ? { ok: false, message: errorMessage(error) } : { ok: true, message: t("saved") },
     );
     if (!error) {
       setValues((v) => ({ ...v, [props.secretName]: "" }));
@@ -150,10 +150,7 @@ function SettingsForm(props: {
           );
         const secret = kind === "password";
         let note: ReactNode = hint;
-        if (secret)
-          note = props.hasSecret
-            ? "Enregistré · laissez vide pour le conserver"
-            : "Aucune valeur enregistrée";
+        if (secret) note = props.hasSecret ? t("secretStored") : t("secretEmpty");
         return (
           <label key={name} className="field" htmlFor={id}>
             <span>{label}</span>
@@ -186,7 +183,7 @@ function SettingsForm(props: {
           {props.testLabel}
         </button>
         <button type="submit" className="pill solid" disabled={busy}>
-          Enregistrer
+          {tCrud("save")}
         </button>
       </div>
     </form>
