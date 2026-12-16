@@ -3,7 +3,7 @@ import { resources } from "./resources";
 
 // All text lives in JSON catalogs: locales/<locale>/<namespace>.json, read through i18next.
 // site = the public pages, legal = mentions / privacy / cookies, content = the seed portfolio content,
-// admin = the back office (French only; other locales fall back to it).
+// admin = the back office.
 
 export const locales = ["fr", "en", "ar"] as const;
 export type Locale = (typeof locales)[number];

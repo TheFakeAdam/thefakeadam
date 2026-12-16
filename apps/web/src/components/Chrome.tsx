@@ -46,7 +46,7 @@ export function Header({ locale }: { locale: Locale }) {
       ["journey", "/$locale/journey"],
       ["contact", "/$locale/contact"],
     ] as const
-  ).map(([id, to], i) => (
+  ).map(([id, to]) => (
     <Link
       key={id}
       to={to}
@@ -54,7 +54,6 @@ export function Header({ locale }: { locale: Locale }) {
       activeProps={{ "aria-current": "page" }}
       onClick={() => setOpen(false)}
     >
-      <span className="mono dim">0{i + 1} </span>
       {t(`nav.${id}`)}
     </Link>
   ));

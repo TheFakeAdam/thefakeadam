@@ -1,5 +1,4 @@
 import cors from "@fastify/cors";
-import rateLimit from "@fastify/rate-limit";
 import swagger from "@fastify/swagger";
 import Fastify, { type FastifyError } from "fastify";
 import { fromNodeHeaders } from "better-auth/node";
@@ -16,7 +15,6 @@ import { tFor } from "@thefakeadam/i18n";
 import { auth, trustedOrigins } from "./auth";
 import { contentRoutes } from "./content";
 import { env } from "./env";
-import { clientIp } from "./guards";
 import { seedAdmin, seedContent } from "./seed";
 import { settingsRoutes } from "./settings";
 
@@ -38,23 +36,8 @@ await app.register(cors, {
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 });
 
-// Every route: 300 requests / minute / IP. Analytics and setting tests are stricter (per route);
-// sign-in has its own Better Auth limit (5 / 15 min, src/auth.ts).
-// Messages come from packages/i18n (admin.json). A limited request learns only that it was limited:
-// no remaining-attempts counter and no countdown in the answer.
+// Error messages come from packages/i18n (admin.json).
 const tr = tFor("fr");
-await app.register(rateLimit, {
-  max: 300,
-  timeWindow: "1 minute",
-  keyGenerator: clientIp,
-  addHeaders: {
-    "x-ratelimit-limit": false,
-    "x-ratelimit-remaining": false,
-    "x-ratelimit-reset": false,
-    "retry-after": false,
-  },
-  errorResponseBuilder: () => ({ statusCode: 429, message: tr("admin:errors.rateLimited") }),
-});
 
 await app.register(swagger, {
   openapi: { info: { title: "thefakeadam API", version: "0.2.0" } },

@@ -82,7 +82,6 @@ export function settingsRoutes(app: App) {
     "/api/admin/settings/smtp/test",
     {
       ...guard,
-      config: { rateLimit: { max: 5, timeWindow: "1 minute" } },
       schema: { response: { 200: result } },
     },
     async (req) => {
@@ -106,7 +105,6 @@ export function settingsRoutes(app: App) {
     "/api/admin/settings/s3/test",
     {
       ...guard,
-      config: { rateLimit: { max: 5, timeWindow: "1 minute" } },
       schema: { response: { 200: result } },
     },
     async () => {

@@ -1,5 +1,7 @@
 {
-  "meta": { "title": "Administration — thefakeadam" },
+  "meta": {
+    "title": "Administration — thefakeadam"
+  },
   "nav": {
     "label": "Administration",
     "dashboard": "Tableau de bord",
@@ -12,21 +14,23 @@
     "signOut": "Déconnexion"
   },
   "login": {
-    "kicker": "thefakeadam · admin",
-    "title": "Connexion",
+    "kicker": "Admin",
+    "title": "Connexion.",
+    "subtitle": "Espace privé.",
     "email": "E-mail",
     "password": "Mot de passe",
+    "show": "Afficher le mot de passe",
+    "hide": "Masquer le mot de passe",
     "submit": "Se connecter",
     "busy": "Connexion…",
+    "back": "Retour au site",
     "invalid": "E-mail ou mot de passe invalide.",
     "wrong": "Identifiants incorrects.",
-    "rateLimited": "Trop de tentatives de connexion. Réessayez plus tard.",
     "origin": "Connexion refusée : l’adresse de ce site ne correspond pas à SITE_URL dans la configuration du serveur.",
     "failed": "Connexion impossible pour le moment. Réessayez."
   },
   "errors": {
     "generic": "Une erreur est survenue.",
-    "rateLimited": "Trop de requêtes. Patientez un instant puis réessayez.",
     "duplicate": "Cette valeur existe déjà (slug en double).",
     "inUse": "Élément encore utilisé : supprimez ou déplacez d’abord ses projets."
   },
@@ -142,6 +146,11 @@
       "visitors_other": "{count} visiteurs",
       "sessions_one": "{count} visite",
       "sessions_other": "{count} visites"
+    },
+    "time": {
+      "seconds": "{s} s",
+      "minutes": "{m} min {s} s",
+      "hours": "{h} h {m}"
     }
   },
   "settings": {

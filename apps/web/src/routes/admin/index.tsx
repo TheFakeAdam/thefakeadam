@@ -1,8 +1,10 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import type { Stats } from "@thefakeadam/validation";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import type { Locale } from "@thefakeadam/i18n";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import { intlTag } from "../../lib/admin-locale";
 import { api } from "../../lib/api";
 
 const periods = [7, 30, 90, 365] as const;
@@ -22,20 +24,28 @@ export const Route = createFileRoute("/admin/")({
   component: Dashboard,
 });
 
-const nf = new Intl.NumberFormat("fr-FR");
-const pct = new Intl.NumberFormat("fr-FR", { style: "percent", maximumFractionDigits: 0 });
-
-/** 42_000 → "42 s", 312_000 → "5 min 12 s" */
-function duration(ms: number) {
-  const s = Math.round(ms / 1000);
-  if (s < 60) return `${s} s`;
-  const m = Math.floor(s / 60);
-  if (m < 60) return `${m} min ${String(s % 60).padStart(2, "0")} s`;
-  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`;
+/** Numbers, percentages, dates and durations in the admin's language. */
+function useFormat() {
+  const { t, i18n } = useTranslation("admin", { keyPrefix: "dashboard.time" });
+  const tag = intlTag(i18n.language as Locale);
+  return useMemo(() => {
+    const nf = new Intl.NumberFormat(tag);
+    const pct = new Intl.NumberFormat(tag, { style: "percent", maximumFractionDigits: 0 });
+    /** 42_000 → "42 s", 312_000 → "5 min 12 s" */
+    const duration = (ms: number) => {
+      const s = Math.round(ms / 1000);
+      if (s < 60) return t("seconds", { s });
+      const m = Math.floor(s / 60);
+      if (m < 60) return t("minutes", { m, s: String(s % 60).padStart(2, "0") });
+      return t("hours", { h: Math.floor(m / 60), m: String(m % 60).padStart(2, "0") });
+    };
+    return { tag, nf, pct, duration };
+  }, [tag, t]);
 }
 
 function Dashboard() {
   const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
+  const { tag, nf, pct, duration } = useFormat();
   const stats = Route.useLoaderData();
   const days = Route.useSearch({ select: (s) => s.days ?? 30 });
   return (
@@ -103,7 +113,7 @@ function Dashboard() {
               t("duration"),
             ]}
             rows={stats.recent.map((r) => [
-              new Date(r.startedAt).toLocaleString("fr-FR", {
+              new Date(r.startedAt).toLocaleString(tag, {
                 dateStyle: "short",
                 timeStyle: "short",
               }),
@@ -143,6 +153,7 @@ function Breakdown({
   empty?: string;
 }) {
   const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
+  const { nf, pct } = useFormat();
   const total = rows.reduce((n, r) => n + r.count, 0) || 1;
   return (
     <Table
@@ -213,6 +224,7 @@ function Table({
 // a 2px gap between bars, a per-bar tooltip, and a table view for screen readers / exact values.
 function DailyChart({ daily }: { daily: Stats["daily"] }) {
   const { t } = useTranslation("admin", { keyPrefix: "dashboard" });
+  const { tag, nf } = useFormat();
   const [hover, setHover] = useState<number | null>(null);
   const [asTable, setAsTable] = useState(false);
   const W = 720;
@@ -226,7 +238,7 @@ function DailyChart({ daily }: { daily: Stats["daily"] }) {
   const barW = Math.max(1, step - 2);
   const r = Math.min(4, barW / 2);
   const fmtDay = (d: string) =>
-    new Date(`${d}T00:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+    new Date(`${d}T00:00:00`).toLocaleDateString(tag, { day: "numeric", month: "short" });
   const labelEvery = Math.ceil(daily.length / 8);
   const hovered = hover === null ? null : daily[hover];
 

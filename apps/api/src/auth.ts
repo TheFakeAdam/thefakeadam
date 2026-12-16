@@ -26,17 +26,8 @@ export const auth = betterAuth({
   emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 8 },
   session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
   trustedOrigins,
-  // Brute-force protection: 5 sign-in attempts per 15 minutes per IP, stored in Postgres.
-  rateLimit: {
-    enabled: true,
-    storage: "database",
-    window: 60,
-    max: 60,
-    customRules: {
-      "/sign-in/email": { window: 15 * 60, max: 5 },
-      "/get-session": { window: 60, max: 120 },
-    },
-  },
+  // No rate limiting (removed on request). Sign-up stays disabled; use a strong admin password.
+  rateLimit: { enabled: false },
   advanced: {
     useSecureCookies: env.NODE_ENV === "production",
     // Traefik (Dokploy) sets X-Real-Ip; the API is only reachable through the web proxy.

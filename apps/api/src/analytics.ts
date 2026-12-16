@@ -50,12 +50,9 @@ export async function purgeOldAnalytics() {
 }
 
 export function analyticsRoutes(app: App) {
-  const limited = { rateLimit: { max: 60, timeWindow: "1 minute" } };
-
   app.post(
     "/api/analytics/view",
     {
-      config: limited,
       schema: { body: analyticsView, response: { 200: z.object({ id: z.uuid().nullable() }) } },
     },
     async (req) => {
@@ -87,32 +84,28 @@ export function analyticsRoutes(app: App) {
   );
 
   // Sent with navigator.sendBeacon when the page is hidden; the duration only grows.
-  app.post(
-    "/api/analytics/leave",
-    { config: limited, schema: { body: analyticsLeave } },
-    async (req, reply) => {
-      const { id, durationMs } = req.body;
-      const [view] = await db
-        .update(analyticsPageView)
-        .set({ durationMs: sql`greatest(${analyticsPageView.durationMs}, ${durationMs})` })
-        .where(eq(analyticsPageView.id, id))
-        .returning({ sessionId: analyticsPageView.sessionId });
-      if (view)
-        await db
-          .update(analyticsSession)
-          .set({
-            lastSeenAt: sql`now()`,
-            durationMs: sql`(select coalesce(sum(duration_ms), 0)::int from analytics_page_view where session_id = ${view.sessionId})`,
-          })
-          .where(eq(analyticsSession.id, view.sessionId));
-      return reply.status(204).send();
-    },
-  );
+  app.post("/api/analytics/leave", { schema: { body: analyticsLeave } }, async (req, reply) => {
+    const { id, durationMs } = req.body;
+    const [view] = await db
+      .update(analyticsPageView)
+      .set({ durationMs: sql`greatest(${analyticsPageView.durationMs}, ${durationMs})` })
+      .where(eq(analyticsPageView.id, id))
+      .returning({ sessionId: analyticsPageView.sessionId });
+    if (view)
+      await db
+        .update(analyticsSession)
+        .set({
+          lastSeenAt: sql`now()`,
+          durationMs: sql`(select coalesce(sum(duration_ms), 0)::int from analytics_page_view where session_id = ${view.sessionId})`,
+        })
+        .where(eq(analyticsSession.id, view.sessionId));
+    return reply.status(204).send();
+  });
 
   // Right to erasure: withdrawing consent deletes everything recorded for this browser.
   app.delete(
     "/api/analytics/visitor/:visitorId",
-    { config: limited, schema: { params: z.object({ visitorId: z.uuid() }) } },
+    { schema: { params: z.object({ visitorId: z.uuid() }) } },
     async (req, reply) => {
       await db.delete(analyticsSession).where(eq(analyticsSession.visitorId, req.params.visitorId));
       return reply.status(204).send();

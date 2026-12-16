@@ -10,7 +10,11 @@ import { tFor } from "@thefakeadam/i18n";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import { ThemeToggle } from "../../components/ThemeToggle";
 import { authClient } from "../../lib/auth-client";
+import { AdminLocaleSwitch } from "../../components/admin/AdminLocaleSwitch";
+import { getAdminLocale, subscribeAdminLocale } from "../../lib/admin-locale";
 import { getI18n } from "../../lib/i18n";
+import { dir, defaultLocale, type Locale } from "@thefakeadam/i18n";
+import { useSyncExternalStore } from "react";
 
 // The admin area: reachable only by typing /admin (no link anywhere), client-rendered,
 // never indexed (x-robots-tag in vite.config.ts), and every API call is checked server-side.
@@ -41,17 +45,20 @@ const links = [
   ["/admin/settings", "settings"],
 ] as const;
 
-/** The admin is French only: its text comes from locales/fr/admin.json. */
+/** The admin's text comes from locales/<locale>/admin.json, in the language picked on the login page. */
 function AdminLayout() {
+  const locale = useSyncExternalStore(subscribeAdminLocale, getAdminLocale, () => defaultLocale);
   return (
-    <I18nextProvider i18n={getI18n("fr")}>
-      <AdminShell />
+    <I18nextProvider i18n={getI18n(locale)}>
+      <div lang={locale} dir={dir(locale)} className="admin-root">
+        <AdminShell />
+      </div>
     </I18nextProvider>
   );
 }
 
 function AdminShell() {
-  const { t } = useTranslation("admin");
+  const { t, i18n } = useTranslation("admin");
   const { user } = Route.useRouteContext();
   const login = useLocation({ select: (l) => l.pathname === "/admin/login" });
   const router = useRouter();
@@ -61,7 +68,7 @@ function AdminShell() {
     await router.navigate({ to: "/admin/login" });
   };
   return (
-    <div className="admin" lang="fr">
+    <div className="admin">
       <aside className="admin-side">
         <p className="admin-brand">
           Abdel<span className="dim">.</span> <span className="mono dim small">admin</span>
@@ -79,11 +86,12 @@ function AdminShell() {
           ))}
         </nav>
         <div className="admin-side-foot">
-          <Link to="/$locale" params={{ locale: "fr" }} className="small">
+          <Link to="/$locale" params={{ locale: i18n.language as Locale }} className="small">
             {t("nav.site")}
           </Link>
           <p className="mono small dim admin-user">{user.email}</p>
           <div className="admin-side-tools">
+            <AdminLocaleSwitch locale={i18n.language as Locale} />
             <ThemeToggle />
             <button type="button" className="pill" onClick={signOut}>
               {t("nav.signOut")}

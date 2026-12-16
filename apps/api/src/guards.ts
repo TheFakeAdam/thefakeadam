@@ -15,9 +15,3 @@ export async function requireAdmin(req: FastifyRequest, reply: FastifyReply) {
     return reply.status(401).send({ error: "Unauthorized" });
   req.admin = { id: session.user.id, email: session.user.email };
 }
-
-/** Client IP for rate limiting: Traefik sets X-Real-Ip; the API is only reached via the web proxy. */
-export const clientIp = (req: FastifyRequest) =>
-  (req.headers["x-real-ip"] as string | undefined) ??
-  (req.headers["x-forwarded-for"] as string | undefined)?.split(",")[0]?.trim() ??
-  req.ip;
