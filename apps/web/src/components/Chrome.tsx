@@ -8,6 +8,7 @@ import {
   type LegalPage,
   type Locale,
 } from "@thefakeadam/i18n";
+import { openConsent } from "../lib/consent";
 import { site } from "../site";
 import { Icon } from "./Icon";
 
@@ -48,13 +49,25 @@ function LocaleSwitch({ locale, page }: { locale: Locale; page?: LegalPage }) {
 export function Header({ locale, page }: { locale: Locale; page?: LegalPage }) {
   const t = portfolio[locale];
   const [open, setOpen] = useState(false);
-  const base = page ? `/${locale}` : "";
-  const nav = (["work", "about", "journey", "contact"] as const).map((id, i) => (
-    <a key={id} href={`${base}#${id}`} onClick={() => setOpen(false)}>
-      <span className="mono dim">0{i + 1} </span>
-      {t.nav[id]}
-    </a>
-  ));
+  // On the home page a plain anchor scrolls; from a legal page a Link goes home client-side
+  // (no document reload, no second intro) and then scrolls to the section.
+  const nav = (["work", "about", "journey", "contact"] as const).map((id, i) => {
+    const label = (
+      <>
+        <span className="mono dim">0{i + 1} </span>
+        {t.nav[id]}
+      </>
+    );
+    return page ? (
+      <Link key={id} to="/$locale" params={{ locale }} hash={id} onClick={() => setOpen(false)}>
+        {label}
+      </Link>
+    ) : (
+      <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+        {label}
+      </a>
+    );
+  });
   return (
     <header className="masthead">
       <div className="wrap masthead-row">
@@ -97,7 +110,7 @@ export function Header({ locale, page }: { locale: Locale; page?: LegalPage }) {
 }
 
 export function Footer({ locale }: { locale: Locale }) {
-  const t = portfolio[locale].ui;
+  const { ui: t, consent } = portfolio[locale];
   return (
     <footer className="site-footer">
       <div className="wrap footer-row">
@@ -111,6 +124,9 @@ export function Footer({ locale }: { locale: Locale }) {
               {legal[locale].titles[page]}
             </Link>
           ))}
+          <button type="button" className="link-button" onClick={openConsent}>
+            {consent.settings}
+          </button>
         </nav>
         <span className="mono muted small">{t.noTrackers}</span>
         <a className="pill icon-pill" href="#top" aria-label={t.top}>

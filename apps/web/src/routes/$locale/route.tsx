@@ -1,5 +1,6 @@
 import { Outlet, createFileRoute, notFound } from "@tanstack/react-router";
 import { isLocale, portfolio } from "@thefakeadam/i18n";
+import { CookieBanner } from "../../components/CookieBanner";
 import { site } from "../../site";
 
 export const Route = createFileRoute("/$locale")({
@@ -21,5 +22,15 @@ export const Route = createFileRoute("/$locale")({
       ],
     };
   },
-  component: Outlet,
+  component: LocaleLayout,
 });
+
+function LocaleLayout() {
+  const { locale } = Route.useRouteContext();
+  return (
+    <>
+      <Outlet />
+      <CookieBanner locale={locale} />
+    </>
+  );
+}

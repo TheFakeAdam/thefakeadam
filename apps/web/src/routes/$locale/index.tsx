@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { portfolio } from "@thefakeadam/i18n";
 import { Footer, Header } from "../../components/Chrome";
 import { Icon } from "../../components/Icon";
-import { DripEdge, InkPool, PortraitDrips } from "../../components/Ink";
 import { Loader } from "../../components/Loader";
+import { Portrait } from "../../components/Portrait";
 import { Statue } from "../../components/Statue";
 import { alternates, site } from "../../site";
 
@@ -37,45 +37,42 @@ function Home() {
       <Header locale={locale} />
       <main id="main">
         <section className="hero cells" aria-labelledby="hero-title">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <p className="status mono rise">
-                <span className="signal" aria-hidden="true" />
-                {t.hero.status}
-              </p>
-              <h1 id="hero-title" className="display rise d1">
-                {t.hero.title[0]}
-                <br />
-                <span className="dim-2">{t.hero.title[1]}</span>
-              </h1>
-              <p className="lede rise d2">{t.hero.lede}</p>
-              <div className="actions rise d3">
-                <a className="pill solid lg" href="#work">
-                  {t.hero.work}
-                  <Icon name="down" />
-                </a>
-                <a className="pill lg" href={site.cv} download>
-                  <Icon name="download" />
-                  {t.hero.cv}
-                </a>
-              </div>
-              <dl className="hero-facts mono rise d4">
-                {t.hero.facts.map((f) => (
-                  <div key={f.k}>
-                    <dt>{f.k}</dt>
-                    <dd>{f.v}</dd>
-                  </div>
-                ))}
-              </dl>
+          {/* Three layers, all centred: the drawing, a low-opacity scrim, then the copy. */}
+          <Statue locale={locale} />
+          <div className="hero-scrim" aria-hidden="true" />
+          <div className="wrap hero-copy">
+            <p className="status mono rise">
+              <span className="signal" aria-hidden="true" />
+              {t.hero.status}
+            </p>
+            <h1 id="hero-title" className="display rise d1">
+              {t.hero.title[0]}
+              <br />
+              <span className="dim-2">{t.hero.title[1]}</span>
+            </h1>
+            <p className="lede rise d2">{t.hero.lede}</p>
+            <div className="actions rise d3">
+              <a className="pill solid lg" href="#work">
+                {t.hero.work}
+                <Icon name="down" />
+              </a>
+              <a className="pill lg" href={site.cv} download>
+                <Icon name="download" />
+                {t.hero.cv}
+              </a>
             </div>
-            <Statue locale={locale} />
           </div>
         </section>
 
+        {/* Two identical groups, each wider than any screen, slide by exactly one group: no seam, no end. */}
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track mono">
-            {[...tools, ...tools].map((tool, i) => (
-              <span key={i}>{tool}</span>
+            {[0, 1].map((group) => (
+              <div key={group} className="marquee-group">
+                {[...tools, ...tools, ...tools].map((tool, i) => (
+                  <span key={i}>{tool}</span>
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -109,17 +106,7 @@ function Home() {
 
         <section id="about" className="section about" aria-labelledby="about-title">
           <div className="wrap about-grid">
-            <figure className="portrait reveal">
-              <img
-                src={site.portrait}
-                width="1086"
-                height="1448"
-                loading="lazy"
-                decoding="async"
-                alt={t.about.portraitAlt}
-              />
-              <PortraitDrips />
-            </figure>
+            <Portrait alt={t.about.portraitAlt} />
             <div className="about-copy">
               <p className="label mono reveal">{t.about.label}</p>
               <h2 id="about-title" className="title reveal">
@@ -141,7 +128,6 @@ function Home() {
         </section>
 
         <section id="journey" className="section journey" aria-labelledby="journey-title">
-          <DripEdge />
           <div className="wrap journey-grid">
             <div>
               <p className="label mono reveal">{t.journey.label}</p>
@@ -195,7 +181,6 @@ function Home() {
               </a>
             </div>
           </div>
-          <InkPool />
         </section>
       </main>
       <Footer locale={locale} />

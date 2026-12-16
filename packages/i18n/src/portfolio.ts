@@ -27,7 +27,6 @@ type PortfolioCopy = {
     lede: string;
     work: string;
     cv: string;
-    facts: readonly Pair[];
   };
   work: {
     label: string;
@@ -57,7 +56,15 @@ type PortfolioCopy = {
     cv: string;
     github: string;
   };
-  statue: { alt: string; fill: string; drain: string; caption: readonly [string, string] };
+  statue: { alt: string };
+  consent: {
+    title: string;
+    body: string;
+    accept: string;
+    refuse: string;
+    more: string;
+    settings: string;
+  };
 };
 
 export const portfolio = {
@@ -75,7 +82,7 @@ export const portfolio = {
       menuClose: "Fermer le menu",
       top: "Haut de page",
       legalNav: "Informations légales",
-      noTrackers: "0 cookie · 0 traceur",
+      noTrackers: "0 traceur · 0 pub",
     },
     nav: { work: "Projets", about: "À propos", journey: "Parcours", contact: "Contact" },
     loader: {
@@ -95,11 +102,6 @@ export const portfolio = {
       lede: "Je m’appelle Abdelrahman, étudiant en 2ᵉ année de BUT MMI à Meaux. Je conçois des interfaces dans Figma, je les code en TypeScript et je les mets en ligne moi-même.",
       work: "Voir les projets",
       cv: "Télécharger le CV",
-      facts: [
-        { k: "Basé à", v: "Meaux · 77" },
-        { k: "Langues", v: "FR · AR · EN" },
-        { k: "Formation", v: "BUT MMI" },
-      ],
     },
     work: {
       label: "01 / Projets",
@@ -226,10 +228,15 @@ export const portfolio = {
       github: "GitHub",
     },
     statue: {
-      alt: "Statue d’Abdel vu de dos, assis devant son écran, qui se remplit d’encre noire",
-      fill: "Remplir la statue",
-      drain: "Vider la statue",
-      caption: ["FIG. 01 — ABDEL, DE DOS", "PIERRE · ENCRE"],
+      alt: "Dessin d’Abdel vu de dos, assis devant son écran de code",
+    },
+    consent: {
+      title: "Cookies & préférences",
+      body: "Avec votre accord, je mémorise votre langue et le fait que vous avez déjà vu l’intro, pendant 6 mois. Rien d’autre : aucune mesure d’audience, aucune publicité. Refuser n’a aucune conséquence sur votre visite.",
+      accept: "Accepter",
+      refuse: "Refuser",
+      more: "En savoir plus",
+      settings: "Gérer les cookies",
     },
   },
   en: {
@@ -246,7 +253,7 @@ export const portfolio = {
       menuClose: "Close menu",
       top: "Back to top",
       legalNav: "Legal information",
-      noTrackers: "0 cookies · 0 trackers",
+      noTrackers: "0 trackers · 0 ads",
     },
     nav: { work: "Work", about: "About", journey: "Journey", contact: "Contact" },
     loader: {
@@ -266,11 +273,6 @@ export const portfolio = {
       lede: "I’m Abdelrahman, a second-year BUT MMI student in Meaux, France. I design interfaces in Figma, build them in TypeScript and ship them myself.",
       work: "See my work",
       cv: "Download CV",
-      facts: [
-        { k: "Based in", v: "Meaux, France" },
-        { k: "Languages", v: "FR · AR · EN" },
-        { k: "Studying", v: "BUT MMI" },
-      ],
     },
     work: {
       label: "01 / Work",
@@ -397,10 +399,15 @@ export const portfolio = {
       github: "GitHub",
     },
     statue: {
-      alt: "Statue of Abdel seen from behind, sitting at his screen, filling with black ink",
-      fill: "Fill the statue",
-      drain: "Drain the statue",
-      caption: ["FIG. 01 — ABDEL, FROM BEHIND", "STONE · INK"],
+      alt: "Drawing of Abdel seen from behind, sitting at his code screen",
+    },
+    consent: {
+      title: "Cookies & preferences",
+      body: "With your consent, I remember your language and that you have already seen the intro, for 6 months. Nothing else: no analytics, no advertising. Refusing has no effect on your visit.",
+      accept: "Accept",
+      refuse: "Refuse",
+      more: "Learn more",
+      settings: "Cookie settings",
     },
   },
   ar: {
@@ -417,7 +424,7 @@ export const portfolio = {
       menuClose: "إغلاق القائمة",
       top: "العودة إلى الأعلى",
       legalNav: "معلومات قانونية",
-      noTrackers: "0 ملفات تعريف · 0 أدوات تتبّع",
+      noTrackers: "0 أدوات تتبّع · 0 إعلانات",
     },
     nav: { work: "المشاريع", about: "نبذة عني", journey: "المسار", contact: "تواصل" },
     loader: {
@@ -437,11 +444,6 @@ export const portfolio = {
       lede: "اسمي عبد الرحمن، طالب في السنة الثانية من شهادة BUT MMI في Meaux. أصمّم الواجهات على Figma، وأبرمجها بـ TypeScript، وأنشرها على الإنترنت بنفسي.",
       work: "تصفّح المشاريع",
       cv: "تحميل السيرة الذاتية",
-      facts: [
-        { k: "المدينة", v: "Meaux · 77" },
-        { k: "اللغات", v: "AR · FR · EN" },
-        { k: "الدراسة", v: "BUT MMI" },
-      ],
     },
     work: {
       label: "01 / المشاريع",
@@ -564,10 +566,15 @@ export const portfolio = {
       github: "GitHub",
     },
     statue: {
-      alt: "تمثال لعبد من الخلف، جالسًا أمام شاشته، يمتلئ بحبر أسود",
-      fill: "املأ التمثال",
-      drain: "أفرغ التمثال",
-      caption: ["شكل 01 — عبد من الخلف", "حجر · حبر"],
+      alt: "رسم لعبد من الخلف، جالسًا أمام شاشة البرمجة",
+    },
+    consent: {
+      title: "ملفات تعريف الارتباط والتفضيلات",
+      body: "بموافقتك، أحفظ لغتك وأنك شاهدت المقدّمة من قبل، لمدة 6 أشهر. لا شيء غير ذلك: لا قياس للزيارات ولا إعلانات. ولا يؤثّر الرفض على زيارتك.",
+      accept: "قبول",
+      refuse: "رفض",
+      more: "اعرف المزيد",
+      settings: "إدارة ملفات الارتباط",
     },
   },
 } as const satisfies Record<Locale, PortfolioCopy>;

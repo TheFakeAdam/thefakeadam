@@ -18,12 +18,17 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 });
 
+// Runs before first paint: hide the intro if it already played this session (or, with consent, before).
+const introScript = `var d=document.documentElement;d.dataset.js="";try{if(sessionStorage.getItem("intro")||/(?:^|; )intro=1/.test(document.cookie))d.dataset.intro="seen"}catch(e){}`;
+
 function RootDocument({ children }: { children: ReactNode }) {
   const { locale } = useParams({ strict: false }) as { locale?: string };
   const lang = locale && isLocale(locale) ? locale : defaultLocale;
   return (
-    <html lang={lang} dir={dir(lang)}>
+    <html lang={lang} dir={dir(lang)} suppressHydrationWarning>
       <head>
+        {/* oxlint-disable-next-line react/no-danger -- static, first-party, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <HeadContent />
       </head>
       <body>

@@ -1,13 +1,8 @@
-import { useRef, useState } from "react";
 import { portfolio, type Locale } from "@thefakeadam/i18n";
-import { Icon } from "./Icon";
 import { usePauseOffscreen } from "./usePauseOffscreen";
 
-// Abdel seen from behind, as a stone statue at his desk. The ink level is a CSS transform on one
-// group: a CSS keyframe loop until the visitor takes over, then a springy transition (styles.css, "Statue").
-const wave =
-  "M-600 10 c50 -18 100 -18 150 -4 s100 20 150 4 c50 -18 100 -18 150 -4 s100 20 150 4 c50 -18 100 -18 150 -4 s100 20 150 4 c50 -18 100 -18 150 -4 s100 20 150 4 c50 -18 100 -18 150 -4 s100 20 150 4 c50 -18 100 -18 150 -4 s100 20 150 4 c50 -18 100 -18 150 -4 s100 20 150 4";
-
+// Abdel seen from behind, as a stone statue at his desk. Hand-drawn SVG, no 3D. Motion is CSS only
+// (styles.css, "Statue"): the figure breathes and the cursor on the screen blinks.
 const shapes = {
   hair: "M288 320 C278 268 298 228 334 214 C357 205 387 206 410 218 C440 233 450 270 442 318 C440 350 436 380 432 402 C430 416 426 426 420 434 C413 426 405 420 396 422 C384 428 372 430 360 428 C348 430 336 428 324 422 C315 420 307 426 300 434 C294 426 290 416 288 402 C285 378 286 348 288 320 Z",
   earL: "M296 342 C284 338 278 352 280 368 C282 384 290 394 300 394 Z",
@@ -49,19 +44,7 @@ const code: [string, string][] = [
 
 export function Statue({ locale }: { locale: Locale }) {
   const t = portfolio[locale].statue;
-  const [mode, setMode] = useState<"auto" | "full" | "empty">("auto");
   const ref = usePauseOffscreen<HTMLElement>();
-  const ink = useRef<SVGGElement>(null);
-  const full = mode === "full";
-  // Freeze the ink where the loop left it, then let the spring transition carry it from there.
-  const toggle = () => {
-    const g = ink.current;
-    if (g) {
-      g.style.transform = getComputedStyle(g).transform;
-      requestAnimationFrame(() => requestAnimationFrame(() => (g.style.transform = "")));
-    }
-    setMode(full ? "empty" : "full");
-  };
   return (
     <figure ref={ref} className="statue">
       <svg viewBox="0 0 720 820" role="img" aria-label={t.alt}>
@@ -87,21 +70,6 @@ export function Statue({ locale }: { locale: Locale }) {
             <stop offset=".5" stopColor="#151515" />
             <stop offset="1" stopColor="#2c2c2c" />
           </linearGradient>
-          <linearGradient
-            id="st-ink"
-            gradientUnits="userSpaceOnUse"
-            x1="0"
-            y1="-10"
-            x2="0"
-            y2="830"
-          >
-            <stop offset="0" stopColor="#8c8c8c" />
-            <stop offset=".02" stopColor="#2b2b2b" />
-            <stop offset=".2" stopColor="#080808" />
-            <stop offset=".45" stopColor="#1c1c1c" />
-            <stop offset=".7" stopColor="#090909" />
-            <stop offset="1" stopColor="#141414" />
-          </linearGradient>
           <radialGradient id="st-glow" cx=".5" cy=".5" r=".5">
             <stop offset="0" stopColor="#fff" stopOpacity=".16" />
             <stop offset="1" stopColor="#fff" stopOpacity="0" />
@@ -121,23 +89,6 @@ export function Statue({ locale }: { locale: Locale }) {
             <feComposite in="ga" in2="SourceGraphic" operator="in" result="t" />
             <feBlend in="SourceGraphic" in2="t" mode="multiply" />
           </filter>
-          <filter id="st-goo" x="-10%" y="-60%" width="120%" height="220%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b" />
-            <feColorMatrix
-              in="b"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
-              result="g"
-            />
-            <feComposite in="SourceGraphic" in2="g" operator="atop" />
-          </filter>
-          <clipPath id="st-clip">
-            {Object.entries(shapes).map(([k, d]) => (
-              <path key={k} d={d} />
-            ))}
-            {cups.map((cx) => (
-              <ellipse key={cx} cx={cx} cy="506" rx="22" ry="30" />
-            ))}
-          </clipPath>
         </defs>
 
         <rect x="70" y="100" width="590" height="300" rx="12" fill="#0b0b0b" stroke="#2b2b2b" />
@@ -148,7 +99,13 @@ export function Statue({ locale }: { locale: Locale }) {
               <text x="98" y={146 + i * 26} fill="#4d4d4d">
                 {String(i + 1).padStart(2, "0")}
               </text>
-              <text x="126" y={146 + i * 26} fill={color} xmlSpace="preserve">
+              <text
+                x="126"
+                y={146 + i * 26}
+                fill={color}
+                xmlSpace="preserve"
+                className={line === "▍" ? "statue-cursor" : undefined}
+              >
                 {line}
               </text>
             </g>
@@ -194,78 +151,38 @@ export function Statue({ locale }: { locale: Locale }) {
         <rect x="30" y="560" width="670" height="24" fill="#151515" stroke="#2e2e2e" />
         <ellipse cx="365" cy="310" rx="250" ry="210" fill="url(#st-glow)" />
 
-        <g filter="url(#st-grain)">
-          {Object.entries(shapes).map(([k, d]) => (
-            <path key={k} d={d} fill={fills[k as keyof typeof shapes]} />
-          ))}
-          {cups.map((cx) => (
-            <ellipse key={cx} cx={cx} cy="506" rx="22" ry="30" fill="url(#st-gear)" />
-          ))}
-        </g>
-        <g fill="none" strokeLinecap="round">
-          <g stroke="#232322" strokeWidth="2.2" opacity=".75">
-            <path d="M365 212 C350 250 342 300 344 350M340 218 C318 250 306 300 310 360M392 216 C410 250 420 300 416 360M318 236 C300 270 294 320 298 380M414 234 C432 268 438 320 432 380M352 214 C338 270 330 340 336 420M378 214 C392 270 400 340 394 420" />
+        <g className="statue-body">
+          <g filter="url(#st-grain)">
+            {Object.entries(shapes).map(([k, d]) => (
+              <path key={k} d={d} fill={fills[k as keyof typeof shapes]} />
+            ))}
+            {cups.map((cx) => (
+              <ellipse key={cx} cx={cx} cy="506" rx="22" ry="30" fill="url(#st-gear)" />
+            ))}
           </g>
-          <path
-            stroke="#b3b2ad"
-            strokeWidth="1.1"
-            opacity=".5"
-            d="M358 214 C346 256 340 300 342 340M384 216 C398 254 406 300 404 344M328 226 C312 262 304 300 306 344"
-          />
-          <path
-            stroke="#1c1c1b"
-            strokeWidth="1.6"
-            opacity=".7"
-            d="M365 500 C366 600 364 700 365 830M210 540 C280 528 450 528 520 540M268 560 C300 590 318 640 312 700M462 560 C430 590 412 640 418 700M180 600 C186 640 184 690 178 740M550 600 C544 640 546 690 552 740"
-          />
-          <path d={shapes.hair} stroke="#e8e8e8" strokeWidth="1.4" opacity=".35" />
-        </g>
-
-        <g clipPath="url(#st-clip)">
-          <g ref={ink} className="statue-ink" data-mode={mode}>
-            <rect x="-10" y="40" width="740" height="900" fill="url(#st-ink)" />
-            <g filter="url(#st-goo)">
-              <path className="ink-wave" d={`${wave} V70 H-600 Z`} fill="url(#st-ink)" />
-              <circle className="ink-bob" cx="250" cy="12" r="20" fill="url(#st-ink)" />
-              <circle className="ink-bob b2" cx="370" cy="8" r="26" fill="url(#st-ink)" />
-              <circle className="ink-bob b3" cx="500" cy="14" r="18" fill="url(#st-ink)" />
+          <g fill="none" strokeLinecap="round">
+            <g stroke="#232322" strokeWidth="2.2" opacity=".75">
+              <path d="M365 212 C350 250 342 300 344 350M340 218 C318 250 306 300 310 360M392 216 C410 250 420 300 416 360M318 236 C300 270 294 320 298 380M414 234 C432 268 438 320 432 380M352 214 C338 270 330 340 336 420M378 214 C392 270 400 340 394 420" />
             </g>
             <path
-              className="ink-wave"
-              d={wave}
-              fill="none"
-              stroke="#dcdcdc"
-              strokeWidth="2"
-              opacity=".7"
+              stroke="#b3b2ad"
+              strokeWidth="1.1"
+              opacity=".5"
+              d="M358 214 C346 256 340 300 342 340M384 216 C398 254 406 300 404 344M328 226 C312 262 304 300 306 344"
             />
             <path
-              d="M240 30h22v800h-22zM300 30h7v800h-7z"
-              fill="#fff"
-              opacity=".06"
-              transform="skewX(-10)"
+              stroke="#1c1c1b"
+              strokeWidth="1.6"
+              opacity=".7"
+              d="M365 500 C366 600 364 700 365 830M210 540 C280 528 450 528 520 540M268 560 C300 590 318 640 312 700M462 560 C430 590 412 640 418 700M180 600 C186 640 184 690 178 740M550 600 C544 640 546 690 552 740"
             />
+            <path d={shapes.hair} stroke="#e8e8e8" strokeWidth="1.4" opacity=".35" />
           </g>
         </g>
-        <path
-          d="M0 800 C120 782 230 790 365 784 C500 778 610 790 720 798 V820 H0 Z"
-          fill="#0d0d0d"
-        />
-        <path
-          d="M0 800 C120 782 230 790 365 784 C500 778 610 790 720 798"
-          fill="none"
-          stroke="#7a7a7a"
-          strokeWidth="1.2"
-          opacity=".6"
-        />
+
+        <rect y="792" width="720" height="28" fill="#0d0d0d" />
+        <path d="M0 792.5 H720" stroke="#7a7a7a" opacity=".5" />
       </svg>
-      <figcaption className="statue-caption mono" aria-hidden="true">
-        <span>{t.caption[0]}</span>
-        <span>{t.caption[1]}</span>
-      </figcaption>
-      <button type="button" className="pill statue-toggle" aria-pressed={full} onClick={toggle}>
-        <Icon name="waves" size={18} />
-        {full ? t.drain : t.fill}
-      </button>
     </figure>
   );
 }

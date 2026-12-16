@@ -1,8 +1,16 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Fragment, type ReactNode } from "react";
-import { isLocale, legal, legalPages, type LegalPage, type Locale } from "@thefakeadam/i18n";
+import {
+  isLocale,
+  legal,
+  legalPages,
+  portfolio,
+  type LegalPage,
+  type Locale,
+} from "@thefakeadam/i18n";
 import { Footer, Header } from "../../../components/Chrome";
 import { Icon } from "../../../components/Icon";
+import { openConsent } from "../../../lib/consent";
 import { alternates, site } from "../../../site";
 
 const isPage = (page: string): page is LegalPage =>
@@ -23,12 +31,12 @@ export const Route = createFileRoute("/$locale/legal/$page")({
   component: LegalPage,
 });
 
-/** Turns the `{email}`, `{cnil}`, `{privacy}`, `{cookies}` tokens of the legal copy into links. */
+/** Turns the `{email}`, `{cnil}`, `{privacy}`, `{cookies}`, `{settings}` tokens into links / a button. */
 function rich(text: string, locale: Locale): ReactNode {
   const links: Record<string, ReactNode> = {
     email: <a href={`mailto:${site.email}`}>{site.email}</a>,
     cnil: (
-      <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noreferrer">
+      <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">
         CNIL
       </a>
     ),
@@ -41,6 +49,11 @@ function rich(text: string, locale: Locale): ReactNode {
       <Link to="/$locale/legal/$page" params={{ locale, page: "cookies" }}>
         {legal[locale].titles.cookies}
       </Link>
+    ),
+    settings: (
+      <button type="button" className="link-button" onClick={openConsent}>
+        {portfolio[locale].consent.settings}
+      </button>
     ),
   };
   return text

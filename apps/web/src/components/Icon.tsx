@@ -6,7 +6,6 @@ const paths = {
   download: <path d="M10 3v10m-4-4 4 4 4-4M4 17h12" />,
   menu: <path d="M3 7h14M3 13h14" />,
   close: <path d="m4 4 12 12m0-12L4 16" />,
-  waves: <path d="M3 8q3.5-3 7 0t7 0M3 12.5q3.5-3 7 0t7 0" />,
 };
 
 /** Directional icons (`out`, `back`) mirror in RTL through the `.flip` class. */
