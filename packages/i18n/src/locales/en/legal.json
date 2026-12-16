@@ -118,7 +118,7 @@
       },
       {
         "list": [
-          "lang — cookie that remembers your language, to bring you back to /fr, /en or /ar on your next visit. Lifetime: 6 months.",
+          "lang — cookie that remembers your language, to show you the site in French, English or Arabic on your next visit. Lifetime: 6 months.",
           "intro — cookie that stops the intro from replaying on your next visits. Lifetime: 6 months."
         ]
       },

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@thefakeadam/i18n";
 import { useTranslation } from "react-i18next";
+import { localeParam } from "../site";
 import {
   bannerOpen,
   getConsent,
@@ -65,7 +66,10 @@ export function CookieBanner({ locale }: { locale: Locale }) {
       ) : (
         <p>
           {t("body")}{" "}
-          <Link to="/$locale/legal/$page" params={{ locale, page: "cookies" }}>
+          <Link
+            to="/{-$locale}/legal/$page"
+            params={{ locale: localeParam(locale), page: "cookies" }}
+          >
             {t("more")}
           </Link>
         </p>

@@ -10,7 +10,8 @@ Follow `docs/stack-structure.md` for every decision. Summary:
   `packages/db` (Drizzle + Postgres), `packages/validation` (Zod), `packages/api-client` (openapi-fetch),
   `packages/i18n` (fr default, en), `packages/auth` (shared RBAC).
 - No business logic in TanStack Start server functions — Fastify owns it.
-- i18n from the first route: public pages live under `/$locale` (`/fr`, `/en`); `/` redirects to `/fr`.
+- i18n from the first route: public pages live under the optional `/{-$locale}` segment. French (default) has no prefix
+  (`/`, `/projects`), English and Arabic do (`/en/projects`, `/ar/projects`); old `/fr/...` links 301 to the unprefixed page.
 - All UI text lives in JSON catalogs, `packages/i18n/src/locales/<locale>/<namespace>.json` (`site`, `legal`, `content`,
   `admin`), read through i18next (`useTranslation()` in components, `tFor(locale)` outside React). Never hardcode copy in components.
 - Postgres, MinIO, Zod, es-toolkit (never lodash), oxlint + oxfmt (Husky + lint-staged) are not negotiable.

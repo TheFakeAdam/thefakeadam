@@ -8,6 +8,7 @@ import { AdminLocaleSwitch } from "../../components/admin/AdminLocaleSwitch";
 import { Icon } from "../../components/Icon";
 import { ThemeToggle } from "../../components/ThemeToggle";
 import { authClient } from "../../lib/auth-client";
+import { localeParam } from "../../site";
 
 export const Route = createFileRoute("/admin/login")({
   validateSearch: z.object({ next: z.string().startsWith("/admin").optional() }),
@@ -49,7 +50,7 @@ function Login() {
     <div className="admin-login">
       <header className="masthead">
         <div className="wrap masthead-row">
-          <Link to="/$locale" params={{ locale }} className="brand">
+          <Link to="/{-$locale}" params={{ locale: localeParam(locale) }} className="brand">
             <span className="brand-long">{tSite("brand.long")}</span>
             <span className="brand-short">{tSite("brand.short")}</span>
             <span className="dim">.</span>
@@ -128,7 +129,11 @@ function Login() {
             {busy ? t("busy") : t("submit")}
             {!busy && <Icon name="out" />}
           </button>
-          <Link to="/$locale" params={{ locale }} className="back-link mono small login-back">
+          <Link
+            to="/{-$locale}"
+            params={{ locale: localeParam(locale) }}
+            className="back-link mono small login-back"
+          >
             <Icon name="back" />
             {t("back")}
           </Link>

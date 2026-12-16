@@ -117,7 +117,7 @@
       },
       {
         "list": [
-          "lang — cookie qui mémorise votre langue, pour vous ramener sur /fr, /en ou /ar à votre retour. Durée : 6 mois.",
+          "lang — cookie qui mémorise votre langue, pour vous afficher le site en français, en anglais ou en arabe à votre retour. Durée : 6 mois.",
           "intro — cookie qui évite de rejouer l’intro lors de vos prochaines visites. Durée : 6 mois."
         ]
       },

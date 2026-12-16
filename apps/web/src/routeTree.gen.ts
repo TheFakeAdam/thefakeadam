@@ -9,13 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
-import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
-import { Route as LocaleAboutRouteImport } from './routes/$locale/about'
-import { Route as LocaleContactRouteImport } from './routes/$locale/contact'
-import { Route as LocaleJourneyRouteImport } from './routes/$locale/journey'
+import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
 import { Route as AdminJourneyRouteImport } from './routes/admin/journey'
@@ -23,45 +18,25 @@ import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminProjectsRouteImport } from './routes/admin/projects'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminSkillsRouteImport } from './routes/admin/skills'
-import { Route as LocaleLegalPageRouteImport } from './routes/$locale/legal/$page'
-import { Route as LocaleProjectsIndexRouteImport } from './routes/$locale/projects/index'
-import { Route as LocaleProjectsCategoryRouteImport } from './routes/$locale/projects/$category'
+import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125AboutRouteImport } from './routes/{-$locale}/about'
+import { Route as Char123LocaleChar125ContactRouteImport } from './routes/{-$locale}/contact'
+import { Route as Char123LocaleChar125JourneyRouteImport } from './routes/{-$locale}/journey'
+import { Route as Char123LocaleChar125LegalPageRouteImport } from './routes/{-$locale}/legal/$page'
+import { Route as Char123LocaleChar125ProjectsIndexRouteImport } from './routes/{-$locale}/projects/index'
+import { Route as Char123LocaleChar125ProjectsCategoryRouteImport } from './routes/{-$locale}/projects/$category'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LocaleRouteRoute = LocaleRouteRouteImport.update({
-  id: '/$locale',
-  path: '/$locale',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocaleIndexRoute = LocaleIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleAboutRoute = LocaleAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleContactRoute = LocaleContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleJourneyRoute = LocaleJourneyRouteImport.update({
-  id: '/journey',
-  path: '/journey',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
+const Char123LocaleChar125RouteRoute =
+  Char123LocaleChar125RouteRouteImport.update({
+    id: '/{-$locale}',
+    path: '/{-$locale}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -97,158 +72,164 @@ const AdminSkillsRoute = AdminSkillsRouteImport.update({
   path: '/skills',
   getParentRoute: () => AdminRouteRoute,
 } as any)
-const LocaleLegalPageRoute = LocaleLegalPageRouteImport.update({
-  id: '/legal/$page',
-  path: '/legal/$page',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleProjectsIndexRoute = LocaleProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
-const LocaleProjectsCategoryRoute = LocaleProjectsCategoryRouteImport.update({
-  id: '/projects/$category',
-  path: '/projects/$category',
-  getParentRoute: () => LocaleRouteRoute,
-} as any)
+const Char123LocaleChar125IndexRoute =
+  Char123LocaleChar125IndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125AboutRoute =
+  Char123LocaleChar125AboutRouteImport.update({
+    id: '/about',
+    path: '/about',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125ContactRoute =
+  Char123LocaleChar125ContactRouteImport.update({
+    id: '/contact',
+    path: '/contact',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125JourneyRoute =
+  Char123LocaleChar125JourneyRouteImport.update({
+    id: '/journey',
+    path: '/journey',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125LegalPageRoute =
+  Char123LocaleChar125LegalPageRouteImport.update({
+    id: '/legal/$page',
+    path: '/legal/$page',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125ProjectsIndexRoute =
+  Char123LocaleChar125ProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125ProjectsCategoryRoute =
+  Char123LocaleChar125ProjectsCategoryRouteImport.update({
+    id: '/projects/$category',
+    path: '/projects/$category',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/$locale': typeof LocaleRouteRouteWithChildren
   '/admin': typeof AdminRouteRouteWithChildren
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/journey': typeof LocaleJourneyRoute
+  '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/journey': typeof AdminJourneyRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/skills': typeof AdminSkillsRoute
-  '/$locale/': typeof LocaleIndexRoute
+  '/{-$locale}/about': typeof Char123LocaleChar125AboutRoute
+  '/{-$locale}/contact': typeof Char123LocaleChar125ContactRoute
+  '/{-$locale}/journey': typeof Char123LocaleChar125JourneyRoute
   '/admin/': typeof AdminIndexRoute
-  '/$locale/legal/$page': typeof LocaleLegalPageRoute
-  '/$locale/projects/$category': typeof LocaleProjectsCategoryRoute
-  '/$locale/projects/': typeof LocaleProjectsIndexRoute
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
+  '/{-$locale}/legal/$page': typeof Char123LocaleChar125LegalPageRoute
+  '/{-$locale}/projects/$category': typeof Char123LocaleChar125ProjectsCategoryRoute
+  '/{-$locale}/projects/': typeof Char123LocaleChar125ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/journey': typeof LocaleJourneyRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/journey': typeof AdminJourneyRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/skills': typeof AdminSkillsRoute
-  '/$locale': typeof LocaleIndexRoute
+  '/{-$locale}/about': typeof Char123LocaleChar125AboutRoute
+  '/{-$locale}/contact': typeof Char123LocaleChar125ContactRoute
+  '/{-$locale}/journey': typeof Char123LocaleChar125JourneyRoute
   '/admin': typeof AdminIndexRoute
-  '/$locale/legal/$page': typeof LocaleLegalPageRoute
-  '/$locale/projects/$category': typeof LocaleProjectsCategoryRoute
-  '/$locale/projects': typeof LocaleProjectsIndexRoute
+  '/{-$locale}': typeof Char123LocaleChar125IndexRoute
+  '/{-$locale}/legal/$page': typeof Char123LocaleChar125LegalPageRoute
+  '/{-$locale}/projects/$category': typeof Char123LocaleChar125ProjectsCategoryRoute
+  '/{-$locale}/projects': typeof Char123LocaleChar125ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/$locale': typeof LocaleRouteRouteWithChildren
   '/admin': typeof AdminRouteRouteWithChildren
-  '/$locale/about': typeof LocaleAboutRoute
-  '/$locale/contact': typeof LocaleContactRoute
-  '/$locale/journey': typeof LocaleJourneyRoute
+  '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/journey': typeof AdminJourneyRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/projects': typeof AdminProjectsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/skills': typeof AdminSkillsRoute
-  '/$locale/': typeof LocaleIndexRoute
+  '/{-$locale}/about': typeof Char123LocaleChar125AboutRoute
+  '/{-$locale}/contact': typeof Char123LocaleChar125ContactRoute
+  '/{-$locale}/journey': typeof Char123LocaleChar125JourneyRoute
   '/admin/': typeof AdminIndexRoute
-  '/$locale/legal/$page': typeof LocaleLegalPageRoute
-  '/$locale/projects/$category': typeof LocaleProjectsCategoryRoute
-  '/$locale/projects/': typeof LocaleProjectsIndexRoute
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
+  '/{-$locale}/legal/$page': typeof Char123LocaleChar125LegalPageRoute
+  '/{-$locale}/projects/$category': typeof Char123LocaleChar125ProjectsCategoryRoute
+  '/{-$locale}/projects/': typeof Char123LocaleChar125ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/$locale'
     | '/admin'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/journey'
+    | '/{-$locale}'
     | '/admin/categories'
     | '/admin/journey'
     | '/admin/login'
     | '/admin/projects'
     | '/admin/settings'
     | '/admin/skills'
-    | '/$locale/'
+    | '/{-$locale}/about'
+    | '/{-$locale}/contact'
+    | '/{-$locale}/journey'
     | '/admin/'
-    | '/$locale/legal/$page'
-    | '/$locale/projects/$category'
-    | '/$locale/projects/'
+    | '/{-$locale}/'
+    | '/{-$locale}/legal/$page'
+    | '/{-$locale}/projects/$category'
+    | '/{-$locale}/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/journey'
     | '/admin/categories'
     | '/admin/journey'
     | '/admin/login'
     | '/admin/projects'
     | '/admin/settings'
     | '/admin/skills'
-    | '/$locale'
+    | '/{-$locale}/about'
+    | '/{-$locale}/contact'
+    | '/{-$locale}/journey'
     | '/admin'
-    | '/$locale/legal/$page'
-    | '/$locale/projects/$category'
-    | '/$locale/projects'
+    | '/{-$locale}'
+    | '/{-$locale}/legal/$page'
+    | '/{-$locale}/projects/$category'
+    | '/{-$locale}/projects'
   id:
     | '__root__'
-    | '/'
-    | '/$locale'
     | '/admin'
-    | '/$locale/about'
-    | '/$locale/contact'
-    | '/$locale/journey'
+    | '/{-$locale}'
     | '/admin/categories'
     | '/admin/journey'
     | '/admin/login'
     | '/admin/projects'
     | '/admin/settings'
     | '/admin/skills'
-    | '/$locale/'
+    | '/{-$locale}/about'
+    | '/{-$locale}/contact'
+    | '/{-$locale}/journey'
     | '/admin/'
-    | '/$locale/legal/$page'
-    | '/$locale/projects/$category'
-    | '/$locale/projects/'
+    | '/{-$locale}/'
+    | '/{-$locale}/legal/$page'
+    | '/{-$locale}/projects/$category'
+    | '/{-$locale}/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  LocaleRouteRoute: typeof LocaleRouteRouteWithChildren
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$locale': {
-      id: '/$locale'
-      path: '/$locale'
-      fullPath: '/$locale'
-      preLoaderRoute: typeof LocaleRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin': {
       id: '/admin'
       path: '/admin'
@@ -256,33 +237,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$locale/': {
-      id: '/$locale/'
-      path: '/'
-      fullPath: '/$locale/'
-      preLoaderRoute: typeof LocaleIndexRouteImport
-      parentRoute: typeof LocaleRouteRoute
-    }
-    '/$locale/about': {
-      id: '/$locale/about'
-      path: '/about'
-      fullPath: '/$locale/about'
-      preLoaderRoute: typeof LocaleAboutRouteImport
-      parentRoute: typeof LocaleRouteRoute
-    }
-    '/$locale/contact': {
-      id: '/$locale/contact'
-      path: '/contact'
-      fullPath: '/$locale/contact'
-      preLoaderRoute: typeof LocaleContactRouteImport
-      parentRoute: typeof LocaleRouteRoute
-    }
-    '/$locale/journey': {
-      id: '/$locale/journey'
-      path: '/journey'
-      fullPath: '/$locale/journey'
-      preLoaderRoute: typeof LocaleJourneyRouteImport
-      parentRoute: typeof LocaleRouteRoute
+    '/{-$locale}': {
+      id: '/{-$locale}'
+      path: '/{-$locale}'
+      fullPath: '/{-$locale}'
+      preLoaderRoute: typeof Char123LocaleChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/': {
       id: '/admin/'
@@ -333,53 +293,57 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSkillsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
-    '/$locale/legal/$page': {
-      id: '/$locale/legal/$page'
+    '/{-$locale}/': {
+      id: '/{-$locale}/'
+      path: '/'
+      fullPath: '/{-$locale}/'
+      preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/about': {
+      id: '/{-$locale}/about'
+      path: '/about'
+      fullPath: '/{-$locale}/about'
+      preLoaderRoute: typeof Char123LocaleChar125AboutRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/contact': {
+      id: '/{-$locale}/contact'
+      path: '/contact'
+      fullPath: '/{-$locale}/contact'
+      preLoaderRoute: typeof Char123LocaleChar125ContactRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/journey': {
+      id: '/{-$locale}/journey'
+      path: '/journey'
+      fullPath: '/{-$locale}/journey'
+      preLoaderRoute: typeof Char123LocaleChar125JourneyRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/legal/$page': {
+      id: '/{-$locale}/legal/$page'
       path: '/legal/$page'
-      fullPath: '/$locale/legal/$page'
-      preLoaderRoute: typeof LocaleLegalPageRouteImport
-      parentRoute: typeof LocaleRouteRoute
+      fullPath: '/{-$locale}/legal/$page'
+      preLoaderRoute: typeof Char123LocaleChar125LegalPageRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/$locale/projects/': {
-      id: '/$locale/projects/'
+    '/{-$locale}/projects/': {
+      id: '/{-$locale}/projects/'
       path: '/projects'
-      fullPath: '/$locale/projects/'
-      preLoaderRoute: typeof LocaleProjectsIndexRouteImport
-      parentRoute: typeof LocaleRouteRoute
+      fullPath: '/{-$locale}/projects/'
+      preLoaderRoute: typeof Char123LocaleChar125ProjectsIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/$locale/projects/$category': {
-      id: '/$locale/projects/$category'
+    '/{-$locale}/projects/$category': {
+      id: '/{-$locale}/projects/$category'
       path: '/projects/$category'
-      fullPath: '/$locale/projects/$category'
-      preLoaderRoute: typeof LocaleProjectsCategoryRouteImport
-      parentRoute: typeof LocaleRouteRoute
+      fullPath: '/{-$locale}/projects/$category'
+      preLoaderRoute: typeof Char123LocaleChar125ProjectsCategoryRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
   }
 }
-
-interface LocaleRouteRouteChildren {
-  LocaleAboutRoute: typeof LocaleAboutRoute
-  LocaleContactRoute: typeof LocaleContactRoute
-  LocaleJourneyRoute: typeof LocaleJourneyRoute
-  LocaleIndexRoute: typeof LocaleIndexRoute
-  LocaleLegalPageRoute: typeof LocaleLegalPageRoute
-  LocaleProjectsCategoryRoute: typeof LocaleProjectsCategoryRoute
-  LocaleProjectsIndexRoute: typeof LocaleProjectsIndexRoute
-}
-
-const LocaleRouteRouteChildren: LocaleRouteRouteChildren = {
-  LocaleAboutRoute: LocaleAboutRoute,
-  LocaleContactRoute: LocaleContactRoute,
-  LocaleJourneyRoute: LocaleJourneyRoute,
-  LocaleIndexRoute: LocaleIndexRoute,
-  LocaleLegalPageRoute: LocaleLegalPageRoute,
-  LocaleProjectsCategoryRoute: LocaleProjectsCategoryRoute,
-  LocaleProjectsIndexRoute: LocaleProjectsIndexRoute,
-}
-
-const LocaleRouteRouteWithChildren = LocaleRouteRoute._addFileChildren(
-  LocaleRouteRouteChildren,
-)
 
 interface AdminRouteRouteChildren {
   AdminCategoriesRoute: typeof AdminCategoriesRoute
@@ -405,10 +369,37 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
+interface Char123LocaleChar125RouteRouteChildren {
+  Char123LocaleChar125AboutRoute: typeof Char123LocaleChar125AboutRoute
+  Char123LocaleChar125ContactRoute: typeof Char123LocaleChar125ContactRoute
+  Char123LocaleChar125JourneyRoute: typeof Char123LocaleChar125JourneyRoute
+  Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
+  Char123LocaleChar125LegalPageRoute: typeof Char123LocaleChar125LegalPageRoute
+  Char123LocaleChar125ProjectsCategoryRoute: typeof Char123LocaleChar125ProjectsCategoryRoute
+  Char123LocaleChar125ProjectsIndexRoute: typeof Char123LocaleChar125ProjectsIndexRoute
+}
+
+const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
+  {
+    Char123LocaleChar125AboutRoute: Char123LocaleChar125AboutRoute,
+    Char123LocaleChar125ContactRoute: Char123LocaleChar125ContactRoute,
+    Char123LocaleChar125JourneyRoute: Char123LocaleChar125JourneyRoute,
+    Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
+    Char123LocaleChar125LegalPageRoute: Char123LocaleChar125LegalPageRoute,
+    Char123LocaleChar125ProjectsCategoryRoute:
+      Char123LocaleChar125ProjectsCategoryRoute,
+    Char123LocaleChar125ProjectsIndexRoute:
+      Char123LocaleChar125ProjectsIndexRoute,
+  }
+
+const Char123LocaleChar125RouteRouteWithChildren =
+  Char123LocaleChar125RouteRoute._addFileChildren(
+    Char123LocaleChar125RouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  LocaleRouteRoute: LocaleRouteRouteWithChildren,
   AdminRouteRoute: AdminRouteRouteWithChildren,
+  Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

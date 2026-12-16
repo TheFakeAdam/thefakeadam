@@ -2,14 +2,14 @@ import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { legalPages, locales, type Locale } from "@thefakeadam/i18n";
 import { useTranslation } from "react-i18next";
-import { openConsent } from "../lib/consent";
-import { site } from "../site";
+import { openConsent, rememberPreference } from "../lib/consent";
+import { localeParam, localePath, site } from "../site";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
 
 const langNames: Record<Locale, string> = { fr: "FR", en: "EN", ar: "ع" };
 
-/** Same page, other language: swaps the first path segment (/fr/journey -> /en/journey). */
+/** Same page, other language: /journey (French) <-> /en/journey <-> /ar/journey. */
 function LocaleSwitch({ locale }: { locale: Locale }) {
   const pathname = useLocation({ select: (l) => l.pathname });
   const router = useRouter();
@@ -19,9 +19,11 @@ function LocaleSwitch({ locale }: { locale: Locale }) {
       {locales.map((lang) => (
         <a
           key={lang}
-          href={pathname.replace(/^\/(fr|en|ar)(?=\/|$)/, `/${lang}`)}
+          href={localePath(lang, pathname.replace(/^\/(en|ar)(?=\/|$)/, "").replace(/^\/$/, ""))}
           onClick={(e) => {
             e.preventDefault();
+            // Before navigating: "/" sends visitors to their saved language.
+            rememberPreference("lang", lang);
             void router.navigate({ href: e.currentTarget.getAttribute("href")! });
           }}
           lang={lang}
@@ -38,19 +40,19 @@ function LocaleSwitch({ locale }: { locale: Locale }) {
 export function Header({ locale }: { locale: Locale }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  // Each section has its own page: /fr/projects, /fr/about, /fr/journey, /fr/contact.
+  // Each section has its own page: /projects, /about, /journey, /contact (French; /en/... otherwise).
   const nav = (
     [
-      ["work", "/$locale/projects"],
-      ["about", "/$locale/about"],
-      ["journey", "/$locale/journey"],
-      ["contact", "/$locale/contact"],
+      ["work", "/{-$locale}/projects"],
+      ["about", "/{-$locale}/about"],
+      ["journey", "/{-$locale}/journey"],
+      ["contact", "/{-$locale}/contact"],
     ] as const
   ).map(([id, to]) => (
     <Link
       key={id}
       to={to}
-      params={{ locale }}
+      params={{ locale: localeParam(locale) }}
       activeProps={{ "aria-current": "page" }}
       onClick={() => setOpen(false)}
     >
@@ -60,7 +62,12 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="masthead">
       <div className="wrap masthead-row">
-        <Link to="/$locale" params={{ locale }} activeOptions={{ exact: true }} className="brand">
+        <Link
+          to="/{-$locale}"
+          params={{ locale: localeParam(locale) }}
+          activeOptions={{ exact: true }}
+          className="brand"
+        >
           <span className="brand-long">{t("brand.long")}</span>
           <span className="brand-short">{t("brand.short")}</span>
           <span className="dim">.</span>
@@ -108,7 +115,11 @@ export function Footer({ locale }: { locale: Locale }) {
         </span>
         <nav aria-label={t("ui.legalNav")} className="footer-links">
           {legalPages.map((page) => (
-            <Link key={page} to="/$locale/legal/$page" params={{ locale, page }}>
+            <Link
+              key={page}
+              to="/{-$locale}/legal/$page"
+              params={{ locale: localeParam(locale), page }}
+            >
               {t(`legal:titles.${page}`)}
             </Link>
           ))}

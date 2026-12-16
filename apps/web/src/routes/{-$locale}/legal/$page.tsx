@@ -1,31 +1,28 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Fragment, type ReactNode } from "react";
-import {
-  isLocale,
-  legalPages,
-  tFor,
-  type LegalBlock,
-  type LegalPage,
-  type Locale,
-} from "@thefakeadam/i18n";
+import { legalPages, tFor, type LegalBlock, type LegalPage, type Locale } from "@thefakeadam/i18n";
 import { useTranslation } from "react-i18next";
 import { Footer, Header } from "../../../components/Chrome";
 import { Icon } from "../../../components/Icon";
 import { openConsent } from "../../../lib/consent";
-import { alternates, site } from "../../../site";
+import { alternates, localeParam, routeLocale, site } from "../../../site";
 
 const isPage = (page: string): page is LegalPage =>
   (legalPages as readonly string[]).includes(page);
 
-export const Route = createFileRoute("/$locale/legal/$page")({
+export const Route = createFileRoute("/{-$locale}/legal/$page")({
   beforeLoad: ({ params }) => {
     if (!isPage(params.page)) throw notFound();
     return { page: params.page };
   },
   head: ({ params }) =>
-    isLocale(params.locale) && isPage(params.page)
+    isPage(params.page)
       ? {
-          meta: [{ title: `${tFor(params.locale)(`legal:titles.${params.page}`)} — ${site.name}` }],
+          meta: [
+            {
+              title: `${tFor(routeLocale(params.locale))(`legal:titles.${params.page}`)} — ${site.name}`,
+            },
+          ],
           links: alternates(`/legal/${params.page}`),
         }
       : {},
@@ -43,12 +40,12 @@ function Rich({ text, locale }: { text: string; locale: Locale }) {
       </a>
     ),
     privacy: (
-      <Link to="/$locale/legal/$page" params={{ locale, page: "privacy" }}>
+      <Link to="/{-$locale}/legal/$page" params={{ locale: localeParam(locale), page: "privacy" }}>
         {t("legal:titles.privacy")}
       </Link>
     ),
     cookies: (
-      <Link to="/$locale/legal/$page" params={{ locale, page: "cookies" }}>
+      <Link to="/{-$locale}/legal/$page" params={{ locale: localeParam(locale), page: "cookies" }}>
         {t("legal:titles.cookies")}
       </Link>
     ),
@@ -76,13 +73,17 @@ function LegalPage() {
         <nav className="legal-side" aria-label={t("label")}>
           <p className="mono dim small">{t("label")}</p>
           {legalPages.map((p) => (
-            <Link key={p} to="/$locale/legal/$page" params={{ locale, page: p }}>
+            <Link
+              key={p}
+              to="/{-$locale}/legal/$page"
+              params={{ locale: localeParam(locale), page: p }}
+            >
               {t(`titles.${p}`)}
             </Link>
           ))}
           <Link
-            to="/$locale"
-            params={{ locale }}
+            to="/{-$locale}"
+            params={{ locale: localeParam(locale) }}
             activeOptions={{ exact: true }}
             className="legal-back"
           >

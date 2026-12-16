@@ -3,7 +3,7 @@ import { ProjectsSection, SectionPage } from "../../../components/Sections";
 import { loadContent } from "../../../lib/content";
 import { alternates, pageTitle } from "../../../site";
 
-export const Route = createFileRoute("/$locale/projects/")({
+export const Route = createFileRoute("/{-$locale}/projects/")({
   loader: loadContent,
   head: ({ params }) => ({
     meta: [{ title: pageTitle(params.locale, "work") }],

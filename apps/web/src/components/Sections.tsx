@@ -3,12 +3,12 @@ import type { ReactNode } from "react";
 import type { Locale } from "@thefakeadam/i18n";
 import { useTranslation } from "react-i18next";
 import { pick, type PublicContent } from "@thefakeadam/validation";
-import { site } from "../site";
+import { localeParam, site } from "../site";
 import { Footer, Header } from "./Chrome";
 import { Icon } from "./Icon";
 import { Portrait } from "./Portrait";
 
-// The landing page sections. Each one also stands alone on its own route (/fr/projects, ...),
+// The landing page sections. Each one also stands alone on its own route (/projects, /en/projects, ...),
 // where its title becomes the page's h1.
 
 type Level = 1 | 2;
@@ -70,8 +70,8 @@ export function ProjectsSection({
           {content.categories.map((c, i) => (
             <li key={c.id} className="reveal">
               <Link
-                to="/$locale/projects/$category"
-                params={{ locale, category: c.slug }}
+                to="/{-$locale}/projects/$category"
+                params={{ locale: localeParam(locale), category: c.slug }}
                 className="project category-row"
               >
                 <span className="mono project-index">{String(i + 1).padStart(2, "0")}</span>
@@ -94,7 +94,7 @@ export function ProjectsSection({
   );
 }
 
-/** The projects of one category (route /$locale/projects/$category). */
+/** The projects of one category (route /{-$locale}/projects/$category). */
 export function CategoryProjects({
   locale,
   category,
@@ -106,7 +106,11 @@ export function CategoryProjects({
   return (
     <section className="section" aria-labelledby="category-title">
       <div className="wrap">
-        <Link to="/$locale/projects" params={{ locale }} className="back-link mono small">
+        <Link
+          to="/{-$locale}/projects"
+          params={{ locale: localeParam(locale) }}
+          className="back-link mono small"
+        >
           <Icon name="back" />
           {t("pages.back")}
         </Link>

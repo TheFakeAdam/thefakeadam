@@ -20,7 +20,7 @@ export const Route = createFileRoute("/admin/categories")({
         columns={[
           { label: t("order"), cell: (r) => r.sortOrder },
           { label: t("name"), cell: (r) => r.name.fr },
-          { label: t("address"), cell: (r) => <code>/fr/projects/{r.slug}</code> },
+          { label: t("address"), cell: (r) => <code>/projects/{r.slug}</code> },
         ]}
         fields={[
           { name: "name", label: t("name"), kind: "i18n" },

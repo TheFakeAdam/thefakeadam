@@ -1,4 +1,7 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getCookie } from "@tanstack/react-start/server";
+import { defaultLocale, isLocale } from "@thefakeadam/i18n";
 import { useTranslation } from "react-i18next";
 import { Footer, Header } from "../../components/Chrome";
 import { Icon } from "../../components/Icon";
@@ -11,9 +14,21 @@ import {
 } from "../../components/Sections";
 import { Statue } from "../../components/Statue";
 import { loadContent } from "../../lib/content";
-import { alternates, site } from "../../site";
+import { readCookie } from "../../lib/consent";
+import { alternates, localeParam, site } from "../../site";
 
-export const Route = createFileRoute("/$locale/")({
+// The `lang` cookie only exists if the visitor accepted preference cookies.
+const savedLang = createIsomorphicFn()
+  .server(() => getCookie("lang"))
+  .client(() => readCookie("lang"));
+
+export const Route = createFileRoute("/{-$locale}/")({
+  // A returning visitor who chose English or Arabic gets it on "/". 302: it depends on a cookie.
+  beforeLoad: ({ params }) => {
+    const lang = params.locale === undefined ? savedLang() : undefined;
+    if (lang && isLocale(lang) && lang !== defaultLocale)
+      throw redirect({ to: "/{-$locale}", params: { locale: lang }, statusCode: 302 });
+  },
   head: () => ({ links: alternates() }),
   loader: loadContent,
   component: Home,
@@ -60,7 +75,11 @@ function Home() {
             </h1>
             <p className="lede rise d2">{t("hero.lede")}</p>
             <div className="actions rise d3">
-              <Link className="pill solid lg" to="/$locale/projects" params={{ locale }}>
+              <Link
+                className="pill solid lg"
+                to="/{-$locale}/projects"
+                params={{ locale: localeParam(locale) }}
+              >
                 {t("hero.work")}
                 <Icon name="out" />
               </Link>

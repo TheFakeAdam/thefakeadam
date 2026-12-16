@@ -13,6 +13,7 @@ import { authClient } from "../../lib/auth-client";
 import { AdminLocaleSwitch } from "../../components/admin/AdminLocaleSwitch";
 import { getAdminLocale, subscribeAdminLocale } from "../../lib/admin-locale";
 import { getI18n } from "../../lib/i18n";
+import { localeParam } from "../../site";
 import { dir, defaultLocale, type Locale } from "@thefakeadam/i18n";
 import { useSyncExternalStore } from "react";
 
@@ -86,7 +87,11 @@ function AdminShell() {
           ))}
         </nav>
         <div className="admin-side-foot">
-          <Link to="/$locale" params={{ locale: i18n.language as Locale }} className="small">
+          <Link
+            to="/{-$locale}"
+            params={{ locale: localeParam(i18n.language as Locale) }}
+            className="small"
+          >
             {t("nav.site")}
           </Link>
           <p className="mono small dim admin-user">{user.email}</p>
