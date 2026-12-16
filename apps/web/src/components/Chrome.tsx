@@ -1,73 +1,61 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  legal,
-  legalPages,
-  locales,
-  portfolio,
-  type LegalPage,
-  type Locale,
-} from "@thefakeadam/i18n";
+import { legal, legalPages, locales, portfolio, type Locale } from "@thefakeadam/i18n";
 import { openConsent } from "../lib/consent";
 import { site } from "../site";
 import { Icon } from "./Icon";
+import { ThemeToggle } from "./ThemeToggle";
 
 const langNames: Record<Locale, string> = { fr: "FR", en: "EN", ar: "ع" };
 
-function LocaleSwitch({ locale, page }: { locale: Locale; page?: LegalPage }) {
+/** Same page, other language: swaps the first path segment (/fr/journey -> /en/journey). */
+function LocaleSwitch({ locale }: { locale: Locale }) {
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const router = useRouter();
   return (
     <nav className="locales" aria-label={portfolio[locale].ui.langLabel}>
-      {locales.map((lang) =>
-        page ? (
-          <Link
-            key={lang}
-            to="/$locale/legal/$page"
-            params={{ locale: lang, page }}
-            lang={lang}
-            hrefLang={lang}
-            aria-current={lang === locale ? "page" : undefined}
-          >
-            {langNames[lang]}
-          </Link>
-        ) : (
-          <Link
-            key={lang}
-            to="/$locale"
-            params={{ locale: lang }}
-            lang={lang}
-            hrefLang={lang}
-            aria-current={lang === locale ? "page" : undefined}
-          >
-            {langNames[lang]}
-          </Link>
-        ),
-      )}
+      {locales.map((lang) => (
+        <a
+          key={lang}
+          href={pathname.replace(/^\/(fr|en|ar)(?=\/|$)/, `/${lang}`)}
+          onClick={(e) => {
+            e.preventDefault();
+            void router.navigate({ href: e.currentTarget.getAttribute("href")! });
+          }}
+          lang={lang}
+          hrefLang={lang}
+          aria-current={lang === locale ? "page" : undefined}
+        >
+          {langNames[lang]}
+        </a>
+      ))}
     </nav>
   );
 }
 
-export function Header({ locale, page }: { locale: Locale; page?: LegalPage }) {
+export function Header({ locale }: { locale: Locale }) {
   const t = portfolio[locale];
   const [open, setOpen] = useState(false);
-  // On the home page a plain anchor scrolls; from a legal page a Link goes home client-side
-  // (no document reload, no second intro) and then scrolls to the section.
-  const nav = (["work", "about", "journey", "contact"] as const).map((id, i) => {
-    const label = (
-      <>
-        <span className="mono dim">0{i + 1} </span>
-        {t.nav[id]}
-      </>
-    );
-    return page ? (
-      <Link key={id} to="/$locale" params={{ locale }} hash={id} onClick={() => setOpen(false)}>
-        {label}
-      </Link>
-    ) : (
-      <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
-        {label}
-      </a>
-    );
-  });
+  // Each section has its own page: /fr/projects, /fr/about, /fr/journey, /fr/contact.
+  const nav = (
+    [
+      ["work", "/$locale/projects"],
+      ["about", "/$locale/about"],
+      ["journey", "/$locale/journey"],
+      ["contact", "/$locale/contact"],
+    ] as const
+  ).map(([id, to], i) => (
+    <Link
+      key={id}
+      to={to}
+      params={{ locale }}
+      activeProps={{ "aria-current": "page" }}
+      onClick={() => setOpen(false)}
+    >
+      <span className="mono dim">0{i + 1} </span>
+      {t.nav[id]}
+    </Link>
+  ));
   return (
     <header className="masthead">
       <div className="wrap masthead-row">
@@ -82,7 +70,8 @@ export function Header({ locale, page }: { locale: Locale; page?: LegalPage }) {
           {nav}
         </nav>
         <div className="masthead-tools">
-          <LocaleSwitch locale={locale} page={page} />
+          <LocaleSwitch locale={locale} />
+          <ThemeToggle locale={locale} />
           <a className="pill cv-pill" href={site.cv} download>
             <Icon name="download" />
             CV

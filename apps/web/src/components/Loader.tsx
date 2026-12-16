@@ -77,7 +77,7 @@ export function Loader({ locale }: { locale: Locale }) {
           ))}
         </g>
         <g clipPath="url(#ld-letters)">
-          <rect className="ld-level" width="1100" height="400" fill="#ededed" />
+          <rect className="ld-level" width="1100" height="400" />
         </g>
         <g className="loader-bytes">
           {letters.map((l, i) => (

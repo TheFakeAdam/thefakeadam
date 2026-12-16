@@ -9,8 +9,9 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#000000" },
-      { name: "color-scheme", content: "dark" },
+      { name: "theme-color", content: "#000000", media: "(prefers-color-scheme: dark)" },
+      { name: "theme-color", content: "#ffffff", media: "(prefers-color-scheme: light)" },
+      { name: "color-scheme", content: "light dark" },
       { title: "Abdelrahman Al-Khatib" },
     ],
     links: [{ rel: "stylesheet", href: appCss }],
@@ -18,8 +19,9 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 });
 
-// Runs before first paint: hide the intro if it already played this session (or, with consent, before).
-const introScript = `var d=document.documentElement;d.dataset.js="";try{if(sessionStorage.getItem("intro")||/(?:^|; )intro=1/.test(document.cookie))d.dataset.intro="seen"}catch(e){}`;
+// Runs before first paint: apply the chosen theme, and hide the intro if it already played
+// this session (or, with consent, on an earlier visit).
+const introScript = `var d=document.documentElement,c=document.cookie;d.dataset.js="";var m=/(?:^|; )theme=(light|dark)/.exec(c);if(m)d.dataset.theme=m[1];try{if(sessionStorage.getItem("intro")||/(?:^|; )intro=1/.test(c))d.dataset.intro="seen"}catch(e){}`;
 
 function RootDocument({ children }: { children: ReactNode }) {
   const { locale } = useParams({ strict: false }) as { locale?: string };

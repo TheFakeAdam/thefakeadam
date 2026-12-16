@@ -11,8 +11,21 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
+import { Route as LocaleAboutRouteImport } from './routes/$locale/about'
+import { Route as LocaleContactRouteImport } from './routes/$locale/contact'
+import { Route as LocaleJourneyRouteImport } from './routes/$locale/journey'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
+import { Route as AdminJourneyRouteImport } from './routes/admin/journey'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as AdminProjectsRouteImport } from './routes/admin/projects'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminSkillsRouteImport } from './routes/admin/skills'
 import { Route as LocaleLegalPageRouteImport } from './routes/$locale/legal/$page'
+import { Route as LocaleProjectsIndexRouteImport } from './routes/$locale/projects/index'
+import { Route as LocaleProjectsCategoryRouteImport } from './routes/$locale/projects/$category'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,46 +37,200 @@ const LocaleRouteRoute = LocaleRouteRouteImport.update({
   path: '/$locale',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocaleIndexRoute = LocaleIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleAboutRoute = LocaleAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleContactRoute = LocaleContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleJourneyRoute = LocaleJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminJourneyRoute = AdminJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminProjectsRoute = AdminProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSkillsRoute = AdminSkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const LocaleLegalPageRoute = LocaleLegalPageRouteImport.update({
   id: '/legal/$page',
   path: '/legal/$page',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
+const LocaleProjectsIndexRoute = LocaleProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
+const LocaleProjectsCategoryRoute = LocaleProjectsCategoryRouteImport.update({
+  id: '/projects/$category',
+  path: '/projects/$category',
+  getParentRoute: () => LocaleRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/$locale/about': typeof LocaleAboutRoute
+  '/$locale/contact': typeof LocaleContactRoute
+  '/$locale/journey': typeof LocaleJourneyRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/journey': typeof AdminJourneyRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/projects': typeof AdminProjectsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/skills': typeof AdminSkillsRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/$locale/legal/$page': typeof LocaleLegalPageRoute
+  '/$locale/projects/$category': typeof LocaleProjectsCategoryRoute
+  '/$locale/projects/': typeof LocaleProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale/about': typeof LocaleAboutRoute
+  '/$locale/contact': typeof LocaleContactRoute
+  '/$locale/journey': typeof LocaleJourneyRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/journey': typeof AdminJourneyRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/projects': typeof AdminProjectsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/skills': typeof AdminSkillsRoute
   '/$locale': typeof LocaleIndexRoute
+  '/admin': typeof AdminIndexRoute
   '/$locale/legal/$page': typeof LocaleLegalPageRoute
+  '/$locale/projects/$category': typeof LocaleProjectsCategoryRoute
+  '/$locale/projects': typeof LocaleProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/$locale/about': typeof LocaleAboutRoute
+  '/$locale/contact': typeof LocaleContactRoute
+  '/$locale/journey': typeof LocaleJourneyRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/journey': typeof AdminJourneyRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/projects': typeof AdminProjectsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/skills': typeof AdminSkillsRoute
   '/$locale/': typeof LocaleIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/$locale/legal/$page': typeof LocaleLegalPageRoute
+  '/$locale/projects/$category': typeof LocaleProjectsCategoryRoute
+  '/$locale/projects/': typeof LocaleProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$locale' | '/$locale/' | '/$locale/legal/$page'
+  fullPaths:
+    | '/'
+    | '/$locale'
+    | '/admin'
+    | '/$locale/about'
+    | '/$locale/contact'
+    | '/$locale/journey'
+    | '/admin/categories'
+    | '/admin/journey'
+    | '/admin/login'
+    | '/admin/projects'
+    | '/admin/settings'
+    | '/admin/skills'
+    | '/$locale/'
+    | '/admin/'
+    | '/$locale/legal/$page'
+    | '/$locale/projects/$category'
+    | '/$locale/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$locale' | '/$locale/legal/$page'
-  id: '__root__' | '/' | '/$locale' | '/$locale/' | '/$locale/legal/$page'
+  to:
+    | '/'
+    | '/$locale/about'
+    | '/$locale/contact'
+    | '/$locale/journey'
+    | '/admin/categories'
+    | '/admin/journey'
+    | '/admin/login'
+    | '/admin/projects'
+    | '/admin/settings'
+    | '/admin/skills'
+    | '/$locale'
+    | '/admin'
+    | '/$locale/legal/$page'
+    | '/$locale/projects/$category'
+    | '/$locale/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/$locale'
+    | '/admin'
+    | '/$locale/about'
+    | '/$locale/contact'
+    | '/$locale/journey'
+    | '/admin/categories'
+    | '/admin/journey'
+    | '/admin/login'
+    | '/admin/projects'
+    | '/admin/settings'
+    | '/admin/skills'
+    | '/$locale/'
+    | '/admin/'
+    | '/$locale/legal/$page'
+    | '/$locale/projects/$category'
+    | '/$locale/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleRouteRoute: typeof LocaleRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -82,12 +249,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/$locale/': {
       id: '/$locale/'
       path: '/'
       fullPath: '/$locale/'
       preLoaderRoute: typeof LocaleIndexRouteImport
       parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/about': {
+      id: '/$locale/about'
+      path: '/about'
+      fullPath: '/$locale/about'
+      preLoaderRoute: typeof LocaleAboutRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/contact': {
+      id: '/$locale/contact'
+      path: '/contact'
+      fullPath: '/$locale/contact'
+      preLoaderRoute: typeof LocaleContactRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/journey': {
+      id: '/$locale/journey'
+      path: '/journey'
+      fullPath: '/$locale/journey'
+      preLoaderRoute: typeof LocaleJourneyRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/categories': {
+      id: '/admin/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminCategoriesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/journey': {
+      id: '/admin/journey'
+      path: '/journey'
+      fullPath: '/admin/journey'
+      preLoaderRoute: typeof AdminJourneyRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/projects': {
+      id: '/admin/projects'
+      path: '/projects'
+      fullPath: '/admin/projects'
+      preLoaderRoute: typeof AdminProjectsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/skills': {
+      id: '/admin/skills'
+      path: '/skills'
+      fullPath: '/admin/skills'
+      preLoaderRoute: typeof AdminSkillsRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/$locale/legal/$page': {
       id: '/$locale/legal/$page'
@@ -96,26 +340,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleLegalPageRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
+    '/$locale/projects/': {
+      id: '/$locale/projects/'
+      path: '/projects'
+      fullPath: '/$locale/projects/'
+      preLoaderRoute: typeof LocaleProjectsIndexRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
+    '/$locale/projects/$category': {
+      id: '/$locale/projects/$category'
+      path: '/projects/$category'
+      fullPath: '/$locale/projects/$category'
+      preLoaderRoute: typeof LocaleProjectsCategoryRouteImport
+      parentRoute: typeof LocaleRouteRoute
+    }
   }
 }
 
 interface LocaleRouteRouteChildren {
+  LocaleAboutRoute: typeof LocaleAboutRoute
+  LocaleContactRoute: typeof LocaleContactRoute
+  LocaleJourneyRoute: typeof LocaleJourneyRoute
   LocaleIndexRoute: typeof LocaleIndexRoute
   LocaleLegalPageRoute: typeof LocaleLegalPageRoute
+  LocaleProjectsCategoryRoute: typeof LocaleProjectsCategoryRoute
+  LocaleProjectsIndexRoute: typeof LocaleProjectsIndexRoute
 }
 
 const LocaleRouteRouteChildren: LocaleRouteRouteChildren = {
+  LocaleAboutRoute: LocaleAboutRoute,
+  LocaleContactRoute: LocaleContactRoute,
+  LocaleJourneyRoute: LocaleJourneyRoute,
   LocaleIndexRoute: LocaleIndexRoute,
   LocaleLegalPageRoute: LocaleLegalPageRoute,
+  LocaleProjectsCategoryRoute: LocaleProjectsCategoryRoute,
+  LocaleProjectsIndexRoute: LocaleProjectsIndexRoute,
 }
 
 const LocaleRouteRouteWithChildren = LocaleRouteRoute._addFileChildren(
   LocaleRouteRouteChildren,
 )
 
+interface AdminRouteRouteChildren {
+  AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminJourneyRoute: typeof AdminJourneyRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminProjectsRoute: typeof AdminProjectsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminSkillsRoute: typeof AdminSkillsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminJourneyRoute: AdminJourneyRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminProjectsRoute: AdminProjectsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminSkillsRoute: AdminSkillsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleRouteRoute: LocaleRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

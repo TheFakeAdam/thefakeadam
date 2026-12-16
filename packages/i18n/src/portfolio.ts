@@ -62,8 +62,22 @@ type PortfolioCopy = {
     body: string;
     accept: string;
     refuse: string;
+    customize: string;
+    save: string;
     more: string;
     settings: string;
+    always: string;
+    necessary: { title: string; text: string };
+    preferences: { title: string; text: string };
+    analytics: { title: string; text: string };
+  };
+  theme: { label: string; light: string; dark: string; system: string };
+  pages: {
+    projectCount: (n: number) => string;
+    back: string;
+    empty: string;
+    open: string;
+    all: string;
   };
 };
 
@@ -82,7 +96,7 @@ export const portfolio = {
       menuClose: "Fermer le menu",
       top: "Haut de page",
       legalNav: "Informations légales",
-      noTrackers: "0 traceur · 0 pub",
+      noTrackers: "0 traceur tiers · 0 pub",
     },
     nav: { work: "Projets", about: "À propos", journey: "Parcours", contact: "Contact" },
     loader: {
@@ -232,11 +246,34 @@ export const portfolio = {
     },
     consent: {
       title: "Cookies & préférences",
-      body: "Avec votre accord, je mémorise votre langue et le fait que vous avez déjà vu l’intro, pendant 6 mois. Rien d’autre : aucune mesure d’audience, aucune publicité. Refuser n’a aucune conséquence sur votre visite.",
-      accept: "Accepter",
-      refuse: "Refuser",
+      body: "Avec votre accord, je mémorise vos préférences et je mesure l’audience du site, sans service tiers ni publicité. Refuser n’a aucune conséquence sur votre visite.",
+      accept: "Tout accepter",
+      refuse: "Tout refuser",
       more: "En savoir plus",
       settings: "Gérer les cookies",
+      customize: "Personnaliser",
+      save: "Enregistrer mes choix",
+      always: "Toujours actif",
+      necessary: {
+        title: "Strictement nécessaires",
+        text: "Votre choix de cookies, le thème choisi et l’intro déjà vue pendant la session.",
+      },
+      preferences: {
+        title: "Préférences",
+        text: "Mémoriser votre langue et ne plus rejouer l’intro, pendant 6 mois.",
+      },
+      analytics: {
+        title: "Mesure d’audience",
+        text: "Pages vues, temps passé, type d’appareil, navigateur et site d’origine, avec un identifiant aléatoire. Sans adresse IP, sur ce serveur uniquement, conservé 13 mois au plus.",
+      },
+    },
+    theme: { label: "Thème", light: "Clair", dark: "Sombre", system: "Système" },
+    pages: {
+      projectCount: (n: number) => (n > 1 ? `${n} projets` : `${n} projet`),
+      back: "Toutes les catégories",
+      empty: "Aucun projet publié dans cette catégorie pour l’instant.",
+      open: "Voir le projet",
+      all: "Voir toutes les catégories",
     },
   },
   en: {
@@ -253,7 +290,7 @@ export const portfolio = {
       menuClose: "Close menu",
       top: "Back to top",
       legalNav: "Legal information",
-      noTrackers: "0 trackers · 0 ads",
+      noTrackers: "0 third-party trackers · 0 ads",
     },
     nav: { work: "Work", about: "About", journey: "Journey", contact: "Contact" },
     loader: {
@@ -403,11 +440,34 @@ export const portfolio = {
     },
     consent: {
       title: "Cookies & preferences",
-      body: "With your consent, I remember your language and that you have already seen the intro, for 6 months. Nothing else: no analytics, no advertising. Refusing has no effect on your visit.",
-      accept: "Accept",
-      refuse: "Refuse",
+      body: "With your consent, I remember your preferences and measure the site’s audience, with no third-party service and no advertising. Refusing has no effect on your visit.",
+      accept: "Accept all",
+      refuse: "Refuse all",
       more: "Learn more",
       settings: "Cookie settings",
+      customize: "Customize",
+      save: "Save my choices",
+      always: "Always on",
+      necessary: {
+        title: "Strictly necessary",
+        text: "Your cookie choice, your theme and whether you have seen the intro this session.",
+      },
+      preferences: {
+        title: "Preferences",
+        text: "Remember your language and skip the intro, for 6 months.",
+      },
+      analytics: {
+        title: "Audience measurement",
+        text: "Pages viewed, time spent, device type, browser and referring site, with a random identifier. No IP address, on this server only, kept 13 months at most.",
+      },
+    },
+    theme: { label: "Theme", light: "Light", dark: "Dark", system: "System" },
+    pages: {
+      projectCount: (n: number) => (n === 1 ? "1 project" : `${n} projects`),
+      back: "All categories",
+      empty: "No published projects in this category yet.",
+      open: "Open project",
+      all: "See all categories",
     },
   },
   ar: {
@@ -424,7 +484,7 @@ export const portfolio = {
       menuClose: "إغلاق القائمة",
       top: "العودة إلى الأعلى",
       legalNav: "معلومات قانونية",
-      noTrackers: "0 أدوات تتبّع · 0 إعلانات",
+      noTrackers: "0 أدوات تتبّع خارجية · 0 إعلانات",
     },
     nav: { work: "المشاريع", about: "نبذة عني", journey: "المسار", contact: "تواصل" },
     loader: {
@@ -570,11 +630,34 @@ export const portfolio = {
     },
     consent: {
       title: "ملفات تعريف الارتباط والتفضيلات",
-      body: "بموافقتك، أحفظ لغتك وأنك شاهدت المقدّمة من قبل، لمدة 6 أشهر. لا شيء غير ذلك: لا قياس للزيارات ولا إعلانات. ولا يؤثّر الرفض على زيارتك.",
-      accept: "قبول",
-      refuse: "رفض",
+      body: "بموافقتك، أحفظ تفضيلاتك وأقيس زيارات الموقع، من دون أي خدمة خارجية ولا إعلانات. ولا يؤثّر الرفض على زيارتك.",
+      accept: "قبول الكل",
+      refuse: "رفض الكل",
       more: "اعرف المزيد",
       settings: "إدارة ملفات الارتباط",
+      customize: "تخصيص",
+      save: "حفظ اختياراتي",
+      always: "مفعّل دائمًا",
+      necessary: {
+        title: "ضرورية تمامًا",
+        text: "اختيارك لملفات الارتباط، والسمة التي اخترتها، ومشاهدتك للمقدّمة خلال الجلسة.",
+      },
+      preferences: {
+        title: "التفضيلات",
+        text: "حفظ لغتك وعدم إعادة تشغيل المقدّمة، لمدة 6 أشهر.",
+      },
+      analytics: {
+        title: "قياس الزيارات",
+        text: "الصفحات المعروضة، والوقت المستغرق، ونوع الجهاز، والمتصفح، والموقع المُحيل، مع معرّف عشوائي. بلا عنوان IP، على هذا الخادم فقط، ويُحتفظ بها 13 شهرًا كحد أقصى.",
+      },
+    },
+    theme: { label: "السمة", light: "فاتح", dark: "داكن", system: "النظام" },
+    pages: {
+      projectCount: (n: number) => (n === 1 ? "مشروع واحد" : n === 2 ? "مشروعان" : `${n} مشاريع`),
+      back: "كل الفئات",
+      empty: "لا توجد مشاريع منشورة في هذه الفئة بعد.",
+      open: "عرض المشروع",
+      all: "عرض كل الفئات",
     },
   },
 } as const satisfies Record<Locale, PortfolioCopy>;

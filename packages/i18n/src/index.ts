@@ -8,3 +8,4 @@ export { default as fr } from "./locales/fr/common.json";
 export { default as en } from "./locales/en/common.json";
 export { portfolio } from "./portfolio";
 export { legal, legalPages, type LegalPage, type LegalBlock } from "./legal";
+export { defaultContent } from "./content";

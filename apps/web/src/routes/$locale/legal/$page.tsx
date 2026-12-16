@@ -65,8 +65,8 @@ function LegalPage() {
   const { locale, page } = Route.useRouteContext();
   const t = legal[locale];
   return (
-    <div id="top">
-      <Header locale={locale} page={page} />
+    <div id="top" className="page">
+      <Header locale={locale} />
       <main id="main" className="wrap legal">
         <nav className="legal-side" aria-label={t.label}>
           <p className="mono dim small">{t.label}</p>

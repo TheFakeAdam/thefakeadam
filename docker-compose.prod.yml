@@ -1,13 +1,59 @@
 # Production compose used by Dokploy (project "adamPortofolio").
-# Only the web app for now; api + postgres get added when the portfolio needs data.
+# web (public, :3000) → proxies /api/** → api (internal) → postgres (internal, volume).
+# Set these in Dokploy's Environment tab, never in this file:
+#   POSTGRES_PASSWORD, BETTER_AUTH_SECRET, SITE_URL (e.g. https://thefakeadam.fr),
+#   ADMIN_EMAIL, ADMIN_PASSWORD (only read on the very first boot, to create the admin).
 services:
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+      args:
+        API_URL: http://api:3000
     restart: unless-stopped
+    depends_on:
+      - api
     environment:
       NODE_ENV: production
       PORT: "3000"
+      API_URL: http://api:3000
     expose:
       - "3000"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgres://thefakeadam:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/thefakeadam
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${SITE_URL:?set SITE_URL}
+      WEB_URL: ${SITE_URL}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    expose:
+      - "3000"
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: thefakeadam
+      POSTGRES_DB: thefakeadam
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thefakeadam -d thefakeadam"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

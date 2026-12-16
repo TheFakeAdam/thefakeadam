@@ -13,6 +13,8 @@
     "**/routeTree.gen.ts"
   ],
   "rules": {
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "jsx-a11y/label-has-associated-control": ["error", { "depth": 4 }],
+    "react/no-unstable-nested-components": ["warn", { "allowAsProps": true }]
   }
 }

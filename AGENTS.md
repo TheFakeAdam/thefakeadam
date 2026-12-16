@@ -25,4 +25,7 @@ Current state: the portfolio is implemented in `apps/web` (fr default, en, ar wi
 
 ## Deploy
 
-Dokploy project `adamPortofolio`, compose service `Web`, file `docker-compose.prod.yml` (web only for now).
+Dokploy project `adamPortofolio`, file `docker-compose.prod.yml`: `web` (public, proxies `/api/**`), `api` (Fastify, runs
+migrations and seeds on boot), `postgres` (volume). Secrets come from Dokploy's environment (`POSTGRES_PASSWORD`,
+`BETTER_AUTH_SECRET`, `SITE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`). The single admin account is created from those on first
+boot only; never hardcode or commit admin credentials. SMTP / S3 credentials live encrypted in the database (`/admin/settings`).

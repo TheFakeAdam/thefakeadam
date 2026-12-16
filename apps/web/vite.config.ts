@@ -5,6 +5,10 @@ import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
+// The API (Fastify) is proxied under /api, so the browser only ever talks to this origin.
+// Build-time value: the Dockerfile sets it to the compose service (http://api:3000).
+const apiUrl = process.env.API_URL ?? "http://localhost:3000";
+
 // Privacy by design (GDPR art. 25 / 32): strict headers on every response.
 const security = {
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -24,6 +28,11 @@ export default defineConfig({
     nitro({
       routeRules: {
         "/**": { headers: security },
+        "/api/**": { proxy: `${apiUrl}/api/**` },
+        // The admin area is never indexed (and has no public link).
+        "/admin/**": {
+          headers: { "x-robots-tag": "noindex, nofollow", "cache-control": "no-store" },
+        },
         // HTTP cache: hashed build files never change; art and CV are revalidated weekly / daily.
         "/assets/**": { headers: { "cache-control": "public, max-age=31536000, immutable" } },
         "/art/**": {

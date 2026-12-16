@@ -1,5 +1,6 @@
 import { Outlet, createFileRoute, notFound } from "@tanstack/react-router";
 import { isLocale, portfolio } from "@thefakeadam/i18n";
+import { Analytics } from "../../components/Analytics";
 import { CookieBanner } from "../../components/CookieBanner";
 import { site } from "../../site";
 
@@ -31,6 +32,7 @@ function LocaleLayout() {
     <>
       <Outlet />
       <CookieBanner locale={locale} />
+      <Analytics locale={locale} />
     </>
   );
 }
